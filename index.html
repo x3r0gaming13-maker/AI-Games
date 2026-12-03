@@ -3,306 +3,54 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>GameHub</title>
-
-<style>
-*{box-sizing:border-box}
-
-body{
-  margin:0;
-  font-family:Arial,sans-serif;
-  background:#111827;
-  color:#fff
-}
-
-header{
-  background:#1f2937;
-  padding:18px 24px;
-  display:flex;
-  gap:18px;
-  justify-content:space-between;
-  align-items:center;
-  border-bottom:2px solid #374151;
-  position:sticky;
-  top:0;
-  z-index:5
-}
-
-header h1{margin:0}
-
-.search{
-  padding:10px 14px;
-  border:0;
-  border-radius:8px;
-  background:#374151;
-  color:#fff;
-  outline:0;
-  width:230px
-}
-
-main{
-  max-width:1100px;
-  margin:auto;
-  padding:28px
-}
-
-.welcome{margin-bottom:24px}
-
-.games{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:18px
-}
-
-.game{
-  background:#1f2937;
-  border:1px solid #374151;
-  border-radius:14px;
-  padding:18px;
-  cursor:pointer
-}
-
-.game:hover{background:#273449}
-
-.icon{
-  height:110px;
-  border-radius:10px;
-  background:#374151;
-  display:grid;
-  place-items:center;
-  font-size:48px;
-  margin-bottom:14px
-}
-
-.game h3{margin:4px 0 7px}
-
-.game p{
-  color:#9ca3af;
-  margin:0 0 14px;
-  font-size:14px
-}
-
-.game button,#back{
-  width:100%;
-  padding:10px;
-  border:0;
-  border-radius:8px;
-  background:#6366f1;
-  color:#fff;
-  font-weight:700;
-  cursor:pointer
-}
-
-.game button:hover,#back:hover{background:#818cf8}
-
-.hidden{display:none!important}
-
-.player{
-  margin-top:24px;
-  background:#1f2937;
-  border:1px solid #374151;
-  border-radius:14px;
-  padding:18px
-}
-
-.topline{
-  display:flex;
-  justify-content:space-between;
-  gap:12px;
-  align-items:center;
-  margin-bottom:12px
-}
-
-.topline h2{margin:0}
-
-.stats{
-  display:flex;
-  flex-wrap:wrap;
-  gap:7px;
-  margin-bottom:10px
-}
-
-.pill{
-  background:#111827;
-  border:1px solid #374151;
-  border-radius:9px;
-  padding:6px 9px;
-  font-size:13px
-}
-
-.help{
-  font-size:13px;
-  color:#9ca3af;
-  margin-top:9px
-}
-
-.status{
-  font-size:14px;
-  color:#d1d5db;
-  margin-top:8px
-}
-
-canvas{
-  display:block;
-  width:100%;
-  height:auto;
-  border:1px solid #374151;
-  border-radius:10px;
-  background:#18251b;
-  touch-action:none;
-  cursor:crosshair
-}
-
-footer{
-  text-align:center;
-  color:#6b7280;
-  padding:28px
-}
-
-.rhythmKey{min-height:58px;border:1px solid #4b5563;border-radius:10px;background:#1f2937;color:#fff;font-size:24px;font-weight:800;cursor:pointer}.rhythmKey small{font-size:11px;color:#9ca3af}.rhythmKey:active{background:#4f46e5}
-.proxy-shell{max-width:1000px;margin:auto}.proxy-bar{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0}.proxy-input{flex:1;min-width:220px;padding:13px 15px;border:1px solid #4b5563;border-radius:10px;background:#111827;color:#fff;font-size:15px}.proxy-action{padding:12px 16px;border:0;border-radius:10px;background:#6366f1;color:#fff;font-weight:800;cursor:pointer}.proxy-action:hover{background:#818cf8}.proxy-links{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:18px 0}.proxy-link{display:block;text-align:left;padding:16px;background:#111827;border:1px solid #374151;border-radius:12px;color:#fff;text-decoration:none;cursor:pointer}.proxy-link:hover{border-color:#818cf8;background:#1e293b}.proxy-link strong{display:block;margin-bottom:5px}.proxy-link span{font-size:13px;color:#9ca3af}.proxy-viewer{width:100%;height:min(65vh,650px);border:1px solid #374151;border-radius:12px;background:#fff}.proxy-note{color:#9ca3af;font-size:13px;line-height:1.5}.proxy-message{min-height:22px;color:#c4b5fd;font-size:14px;margin:8px 0}
-
-.nebula-shell{max-width:1100px}.nebula-tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 18px}.nebula-tools label{color:#cbd5e1;font-size:13px}.nebula-tools select{max-width:290px;min-width:220px}.nebula-results{display:grid;gap:10px;margin:16px 0 24px}.nebula-result{padding:16px;background:#111827;border:1px solid #374151;border-radius:12px}.nebula-result h3{margin:0 0 6px;font-size:18px}.nebula-result a{color:#a5b4fc;text-decoration:none}.nebula-result a:hover{text-decoration:underline}.nebula-result p{margin:8px 0 12px;color:#cbd5e1;line-height:1.5}.nebula-result-actions{display:flex;gap:8px;flex-wrap:wrap}.nebula-result-actions button{border:1px solid #4b5563;background:#273449;color:#fff;border-radius:8px;padding:8px 11px;cursor:pointer}.nebula-result-url{font-size:12px;color:#9ca3af;overflow-wrap:anywhere}.nebula-empty{padding:22px;border:1px dashed #4b5563;border-radius:12px;color:#9ca3af;text-align:center}.nebula-viewer-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 8px;color:#cbd5e1}.nebula-viewer-title span{font-size:12px;color:#9ca3af}
-
-</style>
+<meta name="theme-color" content="#070b14">
+<meta name="description" content="GameHub — a collection of original browser games: battle royale, rhythm, RPG, puzzles and more.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎮</text></svg>">
+<title>GameHub — Play Original Browser Games</title>
+<link rel="stylesheet" href="css/style.css">
 </head>
-
 <body>
 
 <header>
-  <h1>🎮 GameHub</h1>
-  <input class="search" id="search" placeholder="Search games...">
+  <a class="logo" href="#" id="logoHome"><span class="pad">🎮</span>Game<span>Hub</span></a>
+  <div class="search-wrap">
+    <span class="search-icon">🔍</span>
+    <input class="search" id="search" type="search" placeholder="Search games…" aria-label="Search games" autocomplete="off">
+    <span class="search-hint">/</span>
+  </div>
+  <button id="surprise" class="back-btn" type="button" title="Play a random game">🎲 Surprise me</button>
 </header>
 
 <main>
 
+<!-- ==================== HOME / HUB ==================== -->
 <section id="home">
-
-  <div class="welcome">
-    <h2>Welcome to GameHub!</h2>
-    <p>Pick a game and have some fun.</p>
+  <div class="hero">
+    <h2>Welcome to <em>GameHub</em></h2>
+    <p>16 original games — battle royales, rhythm battles, a pixel RPG, puzzles and more. Everything runs right in your browser.</p>
   </div>
 
-  <section class="games" id="games"><article class="game" data-name="Pixel Brawl"><div class="icon">🥊</div><h3>Pixel Brawl</h3><p>Original 4-player platform fighter with knockback, stocks, special attacks, and a moving stage.</p><button data-open="brawl">Play</button></article>
+  <div class="filters" id="filters"></div>
 
-    <article class="game" data-name="2D Battle Royale">
-      <div class="icon">🪂</div>
-      <h3>2D Battle Royale</h3>
-      <p>Loot, fight bots, and survive the shrinking storm.</p>
-      <button data-open="battle">Play</button>
-    </article>
-
-    <article class="game" data-name="2D Battle Royale Online">
-      <div class="icon">👑</div>
-      <h3>2D Battle Royale Online</h3>
-      <p>Online-only battle royale for up to 10 players. Loot, shoot, and be the last player standing.</p>
-      <button data-open="br10">Play</button>
-    </article>
-
-    <article class="game" data-name="Clicker Simulator">
-      <div class="icon">🖱️</div>
-      <h3>Clicker Simulator</h3>
-      <p>Click, upgrade your power, and build an automatic coin empire.</p>
-      <button data-open="clicker">Play</button>
-    </article>
-
-    <article class="game" data-name="Reaction Rush">
-      <div class="icon">⚡</div>
-      <h3>Reaction Rush</h3>
-      <p>Wait for green, then click as fast as you can.</p>
-      <button data-open="reaction">Play</button>
-    </article>
-
-    <article class="game" data-name="Memory Match">
-      <div class="icon">🧠</div>
-      <h3>Memory Match</h3>
-      <p>Flip cards and find every matching pair.</p>
-      <button data-open="memory">Play</button>
-    </article>
-
-    <article class="game" data-name="Meteor Dodge">
-      <div class="icon">☄️</div>
-      <h3>Meteor Dodge</h3>
-      <p>Move left and right and survive the falling meteors.</p>
-      <button data-open="meteor">Play</button>
-    </article>
-
-    <article class="game" data-name="Mini Pong">
-      <div class="icon">🏓</div>
-      <h3>Mini Pong</h3>
-      <p>Use your paddle to beat the computer.</p>
-      <button data-open="pong">Play</button>
-    </article>
-
-    <article class="game" data-name="Neon Showdown Rhythm">
-      <div class="icon">🎤</div>
-      <h3>Neon Showdown</h3>
-      <p>An original four-lane rhythm battle with an electronic soundtrack.</p>
-      <button data-open="rhythm">Play</button>
-    </article>
-
-    <article class="game" data-name="Neon Chart Editor">
-      <div class="icon">🛠️</div>
-      <h3>Neon Chart Editor</h3>
-      <p>Create rhythm charts, preview them, save JSON, and export an original WAV click track.</p>
-      <button data-open="editor">Open</button>
-    </article>
-
-    <article class="game" data-name="Soulbound: Pixel Quest">
-      <div class="icon">💠</div>
-      <h3>Soulbound: Pixel Quest</h3>
-      <p>A pixel-art RPG adventure with five enemies and a boss battle.</p>
-      <button data-open="soulbound">Play</button>
-    </article>
-
-    <article class="game" data-name="Deltatale">
-      <div class="icon">🎮</div>
-      <h3>Deltatale</h3>
-      <p>A story-driven RPG adventure where you explore a strange world, meet unusual characters, face mysterious enemies, and make choices that shape your journey.</p>
-      <button data-open="deltatale">Play</button>
-    </article>
-
-    <article class="game" data-name="Proxy Hub">
-      <div class="icon">🌐</div>
-      <h3>Proxy Hub</h3>
-      <p>A browser-style launchpad with quick links and an embedded viewer for sites that allow it.</p>
-      <button data-open="proxy">Open Hub</button>
-    </article>
-
-    <article class="game" data-name="HULKTALE">
-      <div class="icon">💚</div>
-      <h3>HULKTALE</h3>
-      <p>An Undertale parody starring the Hulk. Meet Flowey, Toriel, Sans, and Papyrus in this pixel-art adventure.</p>
-      <button data-open="hulktale">Play</button>
-    </article>
-
-    <article class="game" data-name="Snake">
-      <div class="icon">🐍</div>
-      <h3>Snake</h3>
-      <p>Classic snake game.</p>
-      <button type="button" disabled>Coming soon</button>
-    </article>
-
-    <article class="game" data-name="Tic Tac Toe">
-      <div class="icon">❌⭕</div>
-      <h3>Tic-Tac-Toe</h3>
-      <p>Classic strategy game.</p>
-      <button type="button" disabled>Coming soon</button>
-    </article>
-
-  </section>
+  <section class="games" id="games"></section>
 </section>
 
-
-
+<!-- ==================== HULKTALE ==================== -->
 <section id="hulktale" class="player hidden">
-  <div class="topline"><h2>💚 HULKTALE</h2><button class="miniBack" data-home="hulktale">← Back to games</button></div>
+  <div class="topline">
+    <h2>💚 HULKTALE</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <p class="help">An unofficial fan parody. Use the game controls shown on the title screen.</p>
-  <iframe src="hulktale.html" title="HULKTALE game" style="display:block;width:100%;height:min(80vh,760px);border:1px solid #374151;border-radius:10px;background:#000" allow="autoplay"></iframe>
+  <iframe src="hulktale.html" title="HULKTALE game" style="display:block;width:100%;height:min(80vh,760px);border:1px solid #233252;border-radius:12px;background:#000" allow="autoplay"></iframe>
 </section>
 
+<!-- ==================== NEBULA SEARCH ==================== -->
 <section id="proxy" class="player hidden">
-  <div class="topline"><h2>🌌 Nebula Search</h2><button id="proxyBack" style="width:auto">← Back to games</button></div>
+  <div class="topline">
+    <h2>🌌 Nebula Search</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div class="proxy-shell nebula-shell">
     <p class="help">Enter a website address to load it inside Nebula, or search the web and open a result in the viewer.</p>
     <form id="proxyForm" class="proxy-bar">
@@ -318,64 +66,35 @@ footer{
     <div id="nebulaResults" class="nebula-results" aria-live="polite"></div>
     <div class="nebula-viewer-title"><strong id="nebulaViewerTitle">Page viewer</strong><span>Some sites may block proxying or need browser features Nebula cannot emulate.</span></div>
     <iframe id="proxyFrame" class="proxy-viewer" title="Nebula page viewer" sandbox="allow-forms allow-scripts allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" src="about:blank"></iframe>
-    <p class="proxy-note">Nebula now has a server-side HTML viewer at <code>/api/browse</code>. Deploy on Vercel (or another compatible serverless host) for the backend to run; GitHub Pages alone cannot run API routes. The viewer blocks private-network destinations and supports HTML pages only. Complex sites, sign-in pages, streaming, downloads, and sites with anti-proxy protections may not work. General web search still requires configuring <code>BRAVE_SEARCH_API_KEY</code> for <code>/api/search</code>.</p>
+    <p class="proxy-note">Nebula has a server-side HTML viewer at <code>/api/browse</code> and web search at <code>/api/search</code>. Deploy on Vercel (or another compatible serverless host) for the backend to run; GitHub Pages alone cannot run API routes. The viewer blocks private-network destinations and supports HTML pages only. Complex sites, sign-in pages, streaming, downloads, and sites with anti-proxy protections may not work.</p>
   </div>
 </section>
 
+<!-- ==================== 2D BATTLE ROYALE ==================== -->
 <section id="battle" class="player hidden">
-
   <div class="topline">
     <h2>🪂 2D Battle Royale</h2>
-    <button id="back" style="width:auto">
-      ← Back to games
-    </button>
+    <button class="back-btn" data-back type="button">← Back to games</button>
   </div>
-
   <div class="stats">
-    <span class="pill">
-      ❤️ HP: <b id="hp">100</b>
-    </span>
-
-    <span class="pill">
-      🔫 Ammo: <b id="ammo">30</b>
-    </span>
-
-    <span class="pill">
-      👾 Enemies: <b id="enemies">12</b>
-    </span>
-
-    <span class="pill">
-      🏆 Eliminations: <b id="kills">0</b>
-    </span>
-
-    <span class="pill">
-      🌪️ Storm: <b id="storm">100%</b>
-    </span>
+    <span class="pill">❤️ HP: <b id="hp">100</b></span>
+    <span class="pill">🔫 Ammo: <b id="ammo">30</b></span>
+    <span class="pill">👾 Enemies: <b id="enemies">12</b></span>
+    <span class="pill">🏆 Eliminations: <b id="kills">0</b></span>
+    <span class="pill">🌪️ Storm: <b id="storm">100%</b></span>
   </div>
-
   <canvas id="game" width="736" height="480"></canvas>
-
-  <div class="help">
-    <b>WASD / Arrow Keys</b> = move •
-    <b>Mouse</b> = aim •
-    <b>Click</b> = shoot •
-    <b>R</b> = reload
-  </div>
-
-  <div class="status" id="status">
-    Drop in! Find loot and survive the storm.
-  </div>
-
-  <button id="restart" style="margin-top:10px;width:auto">
-    Restart
-  </button>
-
+  <div class="help"><b>WASD / Arrow Keys</b> = move • <b>Mouse</b> = aim • <b>Click</b> = shoot • <b>R</b> = reload</div>
+  <div class="status" id="status">Drop in! Find loot and survive the storm.</div>
+  <button id="restart" style="margin-top:10px" type="button">Restart</button>
 </section>
 
-
-
+<!-- ==================== 2D BATTLE ROYALE ONLINE ==================== -->
 <section id="br10" class="player hidden">
-  <div class="topline"><h2>👑 2D Battle Royale Online</h2><button id="br10Back" style="width:auto">← Back to games</button></div>
+  <div class="topline">
+    <h2>👑 2D Battle Royale Online</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div class="stats">
     <span class="pill">👥 Players: <b id="br10Count">0/10</b></span>
     <span class="pill">❤️ HP: <b id="br10HP">100</b></span>
@@ -383,21 +102,64 @@ footer{
     <span class="pill">🏆 Eliminations: <b id="br10Kills">0</b></span>
     <span class="pill">🌪️ Storm: <b id="br10Storm">100%</b></span>
   </div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
-    <button id="br10Host" style="width:auto">Create Room</button>
-    <input id="br10Room" maxlength="6" placeholder="ROOM CODE" style="width:130px;text-transform:uppercase">
-    <button id="br10Join" style="width:auto">Join Room</button>
-    <button id="br10Start" style="width:auto">Start Battle</button>
+  <div class="ctrl-row">
+    <button id="br10Host" type="button">Create Room</button>
+    <input id="br10Room" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
+    <button id="br10Join" type="button">Join Room</button>
+    <button id="br10Start" type="button">Start Battle</button>
   </div>
   <div id="br10Status" class="status">Create a room or enter a 6-character room code. Online multiplayer only.</div>
   <canvas id="br10Canvas" width="900" height="560" style="background:#17202b;max-width:100%;height:auto"></canvas>
   <div class="help"><b>WASD / Arrow Keys</b> = move • <b>Mouse</b> = aim • <b>Click</b> = shoot • <b>R</b> = reload • Stay inside the storm!</div>
 </section>
 
+<!-- ==================== PIXEL BRAWL ==================== -->
+<section id="brawl" class="player hidden">
+  <div class="topline">
+    <h2>🥊 Pixel Brawl</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div id="brawlPlayerMenu" style="text-align:center;padding:30px 10px">
+    <h3 style="font-size:28px;margin:8px">PLAYER COUNT</h3>
+    <p style="color:var(--muted)">How many local players?</p>
+    <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+      <button class="brawlCount" data-count="1" type="button" style="width:110px">1 PLAYER</button>
+      <button class="brawlCount" data-count="2" type="button" style="width:110px">2 PLAYERS</button>
+      <button class="brawlCount" data-count="3" type="button" style="width:110px">3 PLAYERS</button>
+      <button class="brawlCount" data-count="4" type="button" style="width:110px">4 PLAYERS</button>
+    </div>
+    <p id="brawlCountHint" class="status">Choose a player count to continue.</p>
+  </div>
+  <div id="brawlGameUI" style="display:none">
+    <div class="stats">
+      <span class="pill">Mode: <b id="brawlMode">Local 1–4 Player</b></span>
+      <span class="pill">Players: <b id="brawlPlayerCount">1</b></span>
+      <span class="pill">Stocks: <b id="brawlStocks">3</b></span>
+      <span class="pill">Stage: <b>Sky Ruins</b></span>
+    </div>
+    <div class="ctrl-row">
+      <button id="brawlLocal" type="button">Change Players</button>
+      <button id="brawlHost" type="button">Host Online</button>
+      <input id="brawlRoomInput" maxlength="6" placeholder="ROOM CODE" aria-label="Room code">
+      <button id="brawlJoin" type="button">Join Online</button>
+    </div>
+    <div id="brawlOnlineStatus" class="status">Host a room or enter a room code to play online.</div>
+    <canvas id="brawlCanvas" width="900" height="520" style="background:#10182b;max-width:100%;height:auto"></canvas>
+    <div class="help"><b>P1:</b> A/D move, W jump, F attack, G special • <b>P2:</b> ←/→ move, ↑ jump, K attack, L special<br>
+      <b>P3:</b> J/L move, I jump, O attack, P special • <b>P4:</b> N/M move, H jump, U + Y</div>
+    <div class="status" id="brawlStatus">Press Start Match.</div>
+    <div class="ctrl-row">
+      <button id="brawlStart" type="button">Start Match</button>
+      <button id="brawlReset" type="button">Reset</button>
+    </div>
+  </div>
+</section>
+
+<!-- ==================== CLICKER SIMULATOR ==================== -->
 <section id="clicker" class="player hidden">
   <div class="topline">
     <h2>🖱️ Clicker Simulator</h2>
-    <button id="clickerBack" style="width:auto">← Back to games</button>
+    <button class="back-btn" data-back type="button">← Back to games</button>
   </div>
   <div class="stats">
     <span class="pill">🪙 Coins: <b id="clickerCoins">0</b></span>
@@ -406,68 +168,98 @@ footer{
     <span class="pill">✨ Total Clicks: <b id="clickerTotal">0</b></span>
   </div>
   <div style="display:grid;place-items:center;padding:18px 0">
-    <button id="clickerButton" aria-label="Click for coins" style="width:220px;height:220px;border:0;border-radius:50%;background:#6366f1;color:#fff;font-size:34px;font-weight:800;cursor:pointer;box-shadow:0 12px 0 #4338ca,0 18px 35px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s">CLICK!</button>
+    <button id="clickerButton" aria-label="Click for coins" style="width:220px;height:220px;border-radius:50%;background:linear-gradient(135deg,#6366f1,#4f46e5);color:#fff;font-size:34px;font-weight:800;cursor:pointer;box-shadow:0 12px 0 #4338ca,0 18px 35px rgba(0,0,0,.3);transition:transform .08s,box-shadow .08s;border:0">CLICK!</button>
     <div class="status" id="clickerStatus">Click the button to earn coins!</div>
   </div>
-  <div class="games" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr))">
-    <article class="game">
-      <div class="icon">💪</div><h3>Stronger Clicks</h3>
+  <div class="mini-grid">
+    <div class="upgrade-card">
+      <div class="icon">💪</div>
+      <h3>Stronger Clicks</h3>
       <p>Increase coins earned per click.</p>
-      <button id="clickerUpgradePower">Upgrade • 25 coins</button>
-    </article>
-    <article class="game">
-      <div class="icon">🤖</div><h3>Auto Clicker</h3>
+      <button id="clickerUpgradePower" type="button">Upgrade • 25 coins</button>
+    </div>
+    <div class="upgrade-card">
+      <div class="icon">🤖</div>
+      <h3>Auto Clicker</h3>
       <p>Earn coins automatically every second.</p>
-      <button id="clickerUpgradeAuto">Buy • 50 coins</button>
-    </article>
-    <article class="game">
-      <div class="icon">🚀</div><h3>Super Click</h3>
+      <button id="clickerUpgradeAuto" type="button">Buy • 50 coins</button>
+    </div>
+    <div class="upgrade-card">
+      <div class="icon">🚀</div>
+      <h3>Super Click</h3>
       <p>Multiply your click power.</p>
-      <button id="clickerUpgradeMultiplier">Buy • 250 coins</button>
-    </article>
+      <button id="clickerUpgradeMultiplier" type="button">Buy • 250 coins</button>
+    </div>
   </div>
   <div class="help">Your progress is automatically saved in this browser. Keep clicking and upgrade your empire!</div>
 </section>
 
-
+<!-- ==================== REACTION RUSH ==================== -->
 <section id="reaction" class="player hidden">
-  <div class="topline"><h2>⚡ Reaction Rush</h2><button class="miniBack" data-home="reaction">← Back to games</button></div>
+  <div class="topline">
+    <h2>⚡ Reaction Rush</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div style="text-align:center;padding:18px">
     <p id="reactionMessage">Click Start, wait for GREEN, then click the big button!</p>
-    <button id="reactionButton" style="width:min(420px,100%);height:180px;border:0;border-radius:18px;background:#6366f1;color:#fff;font-size:28px;font-weight:800;cursor:pointer">START</button>
+    <button id="reactionButton" type="button" style="width:min(420px,100%);height:180px;border:0;border-radius:18px;background:#6366f1;color:#fff;font-size:28px;font-weight:800;cursor:pointer">START</button>
     <div class="status" id="reactionScore">Best: --</div>
   </div>
 </section>
 
+<!-- ==================== MEMORY MATCH ==================== -->
 <section id="memory" class="player hidden">
-  <div class="topline"><h2>🧠 Memory Match</h2><button class="miniBack" data-home="memory">← Back to games</button></div>
-  <div class="stats"><span class="pill">Moves: <b id="memoryMoves">0</b></span><span class="pill">Pairs: <b id="memoryPairs">0</b>/8</span></div>
+  <div class="topline">
+    <h2>🧠 Memory Match</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div class="stats">
+    <span class="pill">Moves: <b id="memoryMoves">0</b></span>
+    <span class="pill">Pairs: <b id="memoryPairs">0</b>/8</span>
+  </div>
   <div id="memoryBoard" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:560px;margin:auto"></div>
   <div class="status" id="memoryStatus">Find all the matching pairs!</div>
-  <button id="memoryRestart" style="margin-top:10px;width:auto">Restart</button>
+  <button id="memoryRestart" style="margin-top:10px" type="button">Restart</button>
 </section>
 
+<!-- ==================== METEOR DODGE ==================== -->
 <section id="meteor" class="player hidden">
-  <div class="topline"><h2>☄️ Meteor Dodge</h2><button class="miniBack" data-home="meteor">← Back to games</button></div>
-  <div class="stats"><span class="pill">Score: <b id="meteorScore">0</b></span><span class="pill">Best: <b id="meteorBest">0</b></span></div>
+  <div class="topline">
+    <h2>☄️ Meteor Dodge</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div class="stats">
+    <span class="pill">Score: <b id="meteorScore">0</b></span>
+    <span class="pill">Best: <b id="meteorBest">0</b></span>
+  </div>
   <canvas id="meteorCanvas" width="736" height="420" style="background:#090d1a;cursor:default"></canvas>
   <div class="help"><b>A/D</b> or <b>←/→</b> = move • Dodge the falling meteors!</div>
   <div class="status" id="meteorStatus">Press Start to begin.</div>
-  <button id="meteorStart" style="margin-top:10px;width:auto">Start</button>
+  <button id="meteorStart" style="margin-top:10px" type="button">Start</button>
 </section>
 
+<!-- ==================== MINI PONG ==================== -->
 <section id="pong" class="player hidden">
-  <div class="topline"><h2>🏓 Mini Pong</h2><button class="miniBack" data-home="pong">← Back to games</button></div>
-  <div class="stats"><span class="pill">You: <b id="pongYou">0</b></span><span class="pill">CPU: <b id="pongCpu">0</b></span></div>
+  <div class="topline">
+    <h2>🏓 Mini Pong</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div class="stats">
+    <span class="pill">You: <b id="pongYou">0</b></span>
+    <span class="pill">CPU: <b id="pongCpu">0</b></span>
+  </div>
   <canvas id="pongCanvas" width="736" height="420" style="background:#0b1020;cursor:none"></canvas>
   <div class="help"><b>W/S</b> or <b>↑/↓</b> = paddle • First to 7 wins.</div>
   <div class="status" id="pongStatus">Press Start to play.</div>
-  <button id="pongStart" style="margin-top:10px;width:auto">Start</button>
+  <button id="pongStart" style="margin-top:10px" type="button">Start</button>
 </section>
 
-
+<!-- ==================== NEON SHOWDOWN (RHYTHM) ==================== -->
 <section id="rhythm" class="player hidden">
-  <div class="topline"><h2>🎤 Neon Showdown</h2><button id="rhythmBack" style="width:auto">← Back to games</button></div>
+  <div class="topline">
+    <h2>🎤 Neon Showdown</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div class="stats">
     <span class="pill">Score: <b id="rhythmScore">0</b></span>
     <span class="pill">Combo: <b id="rhythmCombo">0</b></span>
@@ -477,19 +269,22 @@ footer{
   <div style="max-width:760px;margin:auto">
     <canvas id="rhythmCanvas" width="736" height="480" style="background:#090d1a;cursor:default"></canvas>
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:8px">
-      <button class="rhythmKey" data-lane="0">←<br><small>A</small></button>
-      <button class="rhythmKey" data-lane="1">↓<br><small>S</small></button>
-      <button class="rhythmKey" data-lane="2">↑<br><small>W</small></button>
-      <button class="rhythmKey" data-lane="3">→<br><small>D</small></button>
+      <button class="rhythmKey" data-lane="0" type="button">←<br><small>A</small></button>
+      <button class="rhythmKey" data-lane="1" type="button">↓<br><small>S</small></button>
+      <button class="rhythmKey" data-lane="2" type="button">↑<br><small>W</small></button>
+      <button class="rhythmKey" data-lane="3" type="button">→<br><small>D</small></button>
     </div>
     <div class="status" id="rhythmStatus">Press Start, then hit the notes when they reach the line.</div>
-    <button id="rhythmStart" style="margin-top:10px;width:auto">Start</button>
+    <button id="rhythmStart" style="margin-top:10px" type="button">Start</button>
   </div>
 </section>
 
-
+<!-- ==================== NEON CHART EDITOR ==================== -->
 <section id="editor" class="player hidden">
-  <div class="topline"><h2>🛠️ Neon Chart Editor</h2><button id="editorBack" style="width:auto">← Back to games</button></div>
+  <div class="topline">
+    <h2>🛠️ Neon Chart Editor</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div class="stats">
     <span class="pill">⏱️ Time: <b id="edTime">0:00.000</b></span>
     <span class="pill">🎵 BPM: <b id="edBpmLabel">128</b></span>
@@ -497,25 +292,25 @@ footer{
   </div>
   <div style="max-width:900px;margin:auto">
     <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px">
-      <button id="edImportWav" style="width:auto">🎵 Load Music</button>
+      <button id="edImportWav" type="button">🎵 Load Music</button>
       <input id="edWavFile" type="file" accept=".wav,.mp3,audio/*" hidden>
-      <button id="edPlay" style="width:auto">▶ Play</button>
-      <button id="edStop" style="width:auto">■ Stop</button>
-      <button id="edBack5" style="width:auto">⏪ -5s</button>
-      <button id="edForward5" style="width:auto">⏩ +5s</button>
-      <button id="edClear" style="width:auto">🗑️ Clear</button>
-      <button id="edSave" style="width:auto">💾 Save Chart</button>
-      <button id="edLoad" style="width:auto">📂 Load Chart</button>
-      <button id="edWav" style="width:auto">🎵 Export WAV</button>
+      <button id="edPlay" type="button">▶ Play</button>
+      <button id="edStop" type="button">■ Stop</button>
+      <button id="edBack5" type="button">⏪ -5s</button>
+      <button id="edForward5" type="button">⏩ +5s</button>
+      <button id="edClear" type="button">🗑️ Clear</button>
+      <button id="edSave" type="button">💾 Save Chart</button>
+      <button id="edLoad" type="button">📂 Load Chart</button>
+      <button id="edWav" type="button">🎵 Export WAV</button>
       <input id="edFile" type="file" accept=".json,application/json" hidden>
     </div>
     <audio id="edAudioPlayer" controls style="width:100%;margin:4px 0 12px;display:none"></audio>
 
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
-      <button class="rhythmKey edLane" data-lane="0">←<br><small>A</small></button>
-      <button class="rhythmKey edLane" data-lane="1">↓<br><small>S</small></button>
-      <button class="rhythmKey edLane" data-lane="2">↑<br><small>W</small></button>
-      <button class="rhythmKey edLane" data-lane="3">→<br><small>D</small></button>
+      <button class="rhythmKey edLane" data-lane="0" type="button">←<br><small>A</small></button>
+      <button class="rhythmKey edLane" data-lane="1" type="button">↓<br><small>S</small></button>
+      <button class="rhythmKey edLane" data-lane="2" type="button">↑<br><small>W</small></button>
+      <button class="rhythmKey edLane" data-lane="3" type="button">→<br><small>D</small></button>
     </div>
 
     <canvas id="editorCanvas" width="800" height="420" style="background:#090d1a;cursor:default"></canvas>
@@ -530,2004 +325,140 @@ footer{
   </div>
 </section>
 
+<!-- ==================== DELTATALE ==================== -->
 <section id="deltatale" class="player hidden">
-  <div class="topline"><h2>📜 Deltatale</h2><button id="deltataleBack" style="width:auto">← Back to games</button></div>
-  <div style="max-width:1000px;margin:auto">
-    <div style="text-align:center;padding:18px 10px 8px"><div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65">GameHub AI • Historical Records</div><h1 style="font-size:clamp(38px,7vw,76px);margin:12px 0 5px;font-weight:900;letter-spacing:-.05em">📜 THE GAMEHUB ARCHIVES</h1><p style="color:#9ca3af">Some events have been verified. Others have been heavily disputed. One has been classified.</p></div>
-    <div id="deltataleGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px"></div>
-    <div style="text-align:center;color:#6b7280;padding:25px">© GameHub AI Archives • Please do not ask about Snake.</div>
+  <div class="topline">
+    <h2>📜 Deltatale</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
   </div>
-  <div id="deltataleModal" style="position:fixed;inset:0;background:#0009;display:none;align-items:center;justify-content:center;padding:20px;z-index:20"><div style="max-width:600px;width:100%;background:#19191f;border:1px solid #555;border-radius:20px;padding:28px;box-shadow:0 20px 70px #0008"><button id="deltataleClose" style="float:right;border:0;background:transparent;color:inherit;font-size:25px;cursor:pointer">×</button><div id="deltataleContent"></div></div></div>
+  <div style="max-width:1000px;margin:auto">
+    <div style="text-align:center;padding:18px 10px 8px">
+      <div style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;opacity:.65">GameHub AI • Historical Records</div>
+      <h1 style="font-size:clamp(38px,7vw,76px);margin:12px 0 5px;font-weight:900;letter-spacing:-.05em">📜 THE GAMEHUB ARCHIVES</h1>
+      <p style="color:var(--muted)">Some events have been verified. Others have been heavily disputed. One has been declassified.</p>
+    </div>
+    <div id="deltataleGrid" class="dt-grid"></div>
+    <div style="text-align:center;color:var(--faint);padding:25px">© GameHub AI Archives • Entry #003 has been declassified.</div>
+  </div>
+  <div id="deltataleModal" class="dt-modal">
+    <div class="dt-modal-box">
+      <button id="deltataleClose" class="dt-close" type="button" aria-label="Close">×</button>
+      <div id="deltataleContent"></div>
+    </div>
+  </div>
 </section>
 
-<script>
-(()=>{
- const home=document.getElementById('home'),sec=document.getElementById('deltatale'),grid=document.getElementById('deltataleGrid'),modal=document.getElementById('deltataleModal'),content=document.getElementById('deltataleContent');
- const entries=[
-  ['🧀','The Cheese','Origin: UNKNOWN','Nobody knows where it came from. x3r0 insists it is important.','The Cheese is now considered a recurring GameHub historical artifact.'],
-  ['🩹','The Rubber Band Incident','Classification: MUSICAL','A rubber band was involved. Somehow, this became an advertising campaign.','Official conclusion: it was, in fact, a rubber band.'],
-  ['🐍','The Forbidden Game','Status: DO NOT OPEN','The archive contains exactly one classified game. Its name is Snake.','Please stop asking. Seriously.'],
-  ['🤖','The AI Incident','Details: UNAVAILABLE','Records indicate that the AI was involved in something. The records then disappeared.','The AI has declined to comment.'],
-  ['💻','The First Game','Historical significance: QUESTIONABLE','The first GameHub game launched. Nobody agrees on what the first game actually was.','It probably had bugs.'],
-  ['👤','The x3r0 Files','Access: DENIED','Founder records are heavily redacted. Several pages simply say “trust me.”','Further investigation is discouraged.']
- ];
- function openEntry(i){const e=entries[i];if(i===2)content.innerHTML='<div style="font-size:60px;text-align:center">🐍</div><div style="font-size:12px;letter-spacing:.08em;opacity:.55">ARCHIVE ENTRY #003</div><h2>⚠️ ACCESS DENIED</h2><pre style="font-family:monospace;background:#0b0b0d;color:#ddd;padding:18px;border-radius:12px;white-space:pre-wrap">You are not authorized to view this document.\\n\\nReason: Snake.\\n\\nPlease stop trying.\\n\\nSeriously.</pre>';else content.innerHTML='<div style="font-size:60px;text-align:center">'+e[0]+'</div><div style="font-size:12px;letter-spacing:.08em;opacity:.55">ARCHIVE ENTRY #'+String(i+1).padStart(3,'0')+'</div><h2>'+e[1]+'</h2><p>'+e[3]+'</p><hr><p><b>Official record:</b> '+e[4]+'</p>';modal.style.display='flex'}
- entries.forEach((e,i)=>{const c=document.createElement(i===5?'a':'article');c.style.cssText='background:#19191f;border:1px solid '+(i===2?'#7d3434':'#30303a')+';border-radius:18px;padding:22px;box-shadow:0 8px 25px #0002;cursor:pointer'+(i===5?';color:inherit;text-decoration:none;display:block':'');if(i===5){c.href='https://docs.google.com/document/d/1cfUB72_gEzLKiObPKwtop4gMhm4QQk7op5zf4cphxDQ/edit?usp=sharing';c.target='_blank';c.rel='noopener noreferrer';c.setAttribute('aria-label','Open The x3r0 Files Google Doc')}c.innerHTML='<div style="font-size:34px">'+e[0]+'</div><div style="font-size:12px;text-transform:uppercase;letter-spacing:.08em;opacity:.55">'+e[2]+'</div><h2 style="margin:10px 0 7px">'+e[1]+'</h2><p style="color:#9ca3af;line-height:1.5">'+e[3]+'</p>';if(i!==5)c.onclick=()=>openEntry(i);grid.appendChild(c)});
- document.querySelector('[data-open="deltatale"]').onclick=()=>{home.classList.add('hidden');sec.classList.remove('hidden')};
- document.getElementById('deltataleBack').onclick=()=>{sec.classList.add('hidden');home.classList.remove('hidden');modal.style.display='none'};
- document.getElementById('deltataleClose').onclick=()=>modal.style.display='none';modal.onclick=e=>{if(e.target===modal)modal.style.display='none'};
-})();
-</script>
-
-</main>
-
+<!-- ==================== SOULBOUND ==================== -->
 <section id="soulbound" class="player hidden">
-  <div class="topline"><h2>💠 Soulbound: Pixel Quest</h2><button id="soulBack" style="width:auto">← Back to games</button></div>
+  <div class="topline">
+    <h2>💠 Soulbound: Pixel Quest</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
   <div class="stats">
     <span class="pill">❤️ HP: <b id="soulHP">20</b>/20</span>
     <span class="pill">⭐ LV: <b id="soulLV">1</b></span>
     <span class="pill">🏆 EXP: <b id="soulEXP">0</b></span>
     <span class="pill">👾 Enemy: <b id="soulEnemy">—</b></span>
   </div>
-  <canvas id="soulCanvas" width="560" height="390" style="max-width:560px;margin:0 auto;background:#050505;image-rendering:pixelated;image-rendering:crisp-edges"></canvas>
-  <div id="soulMenu" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px">
-    <button class="rhythmKey soulAct" data-act="fight">⚔ FIGHT</button>
-    <button class="rhythmKey soulAct" data-act="act">★ ACT</button>
-    <button class="rhythmKey soulAct" data-act="item">♥ ITEM</button>
-    <button class="rhythmKey soulAct" data-act="mercy">◇ MERCY</button>
+  <canvas id="soulCanvas" width="560" height="390"></canvas>
+  <div id="soulMenu">
+    <button class="rhythmKey soulAct" data-act="fight" type="button">⚔ FIGHT</button>
+    <button class="rhythmKey soulAct" data-act="act" type="button">★ ACT</button>
+    <button class="rhythmKey soulAct" data-act="item" type="button">♥ ITEM</button>
+    <button class="rhythmKey soulAct" data-act="mercy" type="button">◇ MERCY</button>
   </div>
-  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px"><div class="status" id="soulStatus" style="margin-top:0">Explore the little pixel world. Walk into an enemy to battle.</div><button id="soulMusic" style="width:auto">🎵 Music: ON</button></div>
+  <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:8px">
+    <div class="status" id="soulStatus" style="margin-top:0">Explore the little pixel world. Walk into an enemy to battle.</div>
+    <button id="soulMusic" type="button">🎵 Music: ON</button>
+  </div>
   <div class="help"><b>WASD / Arrow Keys</b> = move • In battle, move the heart with the same keys • <b>Enter</b> = select</div>
 </section>
 
-<section id="brawl" class="player hidden"><div class="topline"><h2>🥊 Pixel Brawl</h2><button id="brawlBack" style="width:auto">← Back to games</button></div>
-<div id="brawlPlayerMenu" style="text-align:center;padding:30px 10px"><h3 style="font-size:28px;margin:8px">PLAYER COUNT</h3><p>How many local players?</p><div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap"><button class="brawlCount" data-count="1" style="width:110px">1 PLAYER</button><button class="brawlCount" data-count="2" style="width:110px">2 PLAYERS</button><button class="brawlCount" data-count="3" style="width:110px">3 PLAYERS</button><button class="brawlCount" data-count="4" style="width:110px">4 PLAYERS</button></div><p id="brawlCountHint" class="status">Choose a player count to continue.</p></div>
-<div id="brawlGameUI" style="display:none"><div class="stats"><span class="pill">Mode: <b id="brawlMode">Local 1–4 Player</b></span><span class="pill">Players: <b id="brawlPlayerCount">1</b></span><span class="pill">Stocks: <b id="brawlStocks">3</b></span><span class="pill">Stage: <b>Sky Ruins</b></span></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0"><button id="brawlLocal" style="width:auto">Change Players</button><button id="brawlHost" style="width:auto">Host Online</button><input id="brawlRoomInput" maxlength="6" placeholder="ROOM CODE" style="width:130px;text-transform:uppercase"><button id="brawlJoin" style="width:auto">Join Online</button></div><div id="brawlOnlineStatus" class="status">Host a room or enter a room code to play online.</div>
-<canvas id="brawlCanvas" width="900" height="520" style="background:#10182b;max-width:100%;height:auto"></canvas><div class="help"><b>P1:</b> A/D move, W jump, F attack, G special • <b>P2:</b> ←/→ move, ↑ jump, K attack, L special<br><b>P3:</b> J/L move, I jump, O attack, P special • <b>P4:</b> N/M move, H jump, U + Y</div><div class="status" id="brawlStatus">Press Start Match.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px"><button id="brawlStart" style="width:auto">Start Match</button><button id="brawlReset" style="width:auto">Reset</button></div></div></section><footer>
-  GameHub • Original game content
+<!-- ==================== SNAKE ==================== -->
+<section id="snake" class="player hidden">
+  <div class="topline">
+    <h2>🐍 Snake</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div class="stats">
+    <span class="pill">Score: <b id="snakeScore">0</b></span>
+    <span class="pill">Best: <b id="snakeBest">0</b></span>
+    <span class="pill">Length: <b id="snakeLen">3</b></span>
+  </div>
+  <div style="max-width:620px;margin:0 auto">
+    <canvas id="snakeCanvas" width="600" height="600" style="background:#0b1020;max-width:100%;height:auto;border-radius:12px"></canvas>
+    <div class="snake-hint">
+      <button data-snake-dir="up" type="button">▲</button>
+      <button data-snake-dir="left" type="button">◀</button>
+      <button data-snake-dir="down" type="button">▼</button>
+      <button data-snake-dir="right" type="button">▶</button>
+    </div>
+  </div>
+  <div class="help"><b>WASD / Arrow Keys</b> or swipe = steer • <b>Space / P</b> = pause • Don't bite yourself!</div>
+  <div class="status" id="snakeStatus">Press Start — eat the orbs, don't bite yourself or the walls.</div>
+  <button id="snakeStart" style="margin-top:10px" type="button">Start</button>
+</section>
+
+<!-- ==================== TIC-TAC-TOE ==================== -->
+<section id="tictactoe" class="player hidden">
+  <div class="topline">
+    <h2>❌⭕ Tic-Tac-Toe</h2>
+    <button class="back-btn" data-back type="button">← Back to games</button>
+  </div>
+  <div class="ctrl-row" style="justify-content:center">
+    <button class="chip active" data-ttt-mode="cpu" type="button">🤖 vs CPU</button>
+    <button class="chip" data-ttt-mode="2p" type="button">👥 2 Players</button>
+  </div>
+  <div class="tictactoe-board" id="tttBoard">
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+    <button class="ttt-cell" type="button"></button>
+  </div>
+  <div class="status" id="tttStatus" style="text-align:center">Your turn (X).</div>
+  <div style="text-align:center">
+    <span class="pill" id="tttScore">You: 0 • CPU: 0 • Draws: 0</span>
+  </div>
+  <div style="text-align:center;margin-top:10px">
+    <button id="tttRestart" type="button">New Game</button>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  GameHub <span class="heart">♥</span> original game content • built for the browser
 </footer>
 
+<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script>
+<script src="js/app.js"></script>
+<script src="js/games/battle.js"></script>
+<script src="js/games/br10.js"></script>
+<script src="js/games/brawl.js"></script>
+<script src="js/games/clicker.js"></script>
+<script src="js/games/reaction.js"></script>
+<script src="js/games/memory.js"></script>
+<script src="js/games/meteor.js"></script>
+<script src="js/games/pong.js"></script>
+<script src="js/games/rhythm.js"></script>
+<script src="js/games/editor.js"></script>
+<script src="js/games/deltatale.js"></script>
+<script src="js/games/soulbound.js"></script>
+<script src="js/games/snake.js"></script>
+<script src="js/games/tictactoe.js"></script>
+<script src="js/games/proxy.js"></script>
 
 <script>
-
-const home=document.getElementById('home');
-const battle=document.getElementById('battle');
-
-document.querySelector('[data-open="battle"]').onclick=()=>{
-  home.classList.add('hidden');
-  battle.classList.remove('hidden');
-  reset();
-};
-
-document.querySelector('[data-open="proxy"]').onclick=()=>{
-  home.classList.add('hidden');
-  document.getElementById('proxy').classList.remove('hidden');
-};
-const proxyForm=document.getElementById('proxyForm');
-const proxyUrl=document.getElementById('proxyUrl');
-const proxyFrame=document.getElementById('proxyFrame');
-const proxyMessage=document.getElementById('proxyMessage');
-const nebulaResults=document.getElementById('nebulaResults');
-const nebulaViewerTitle=document.getElementById('nebulaViewerTitle');
-function normalizeProxyUrl(value){
-  let parsed;
-  try{parsed=new URL(value.trim())}catch{return null}
-  return parsed.protocol==='http:'||parsed.protocol==='https:'?parsed.href:null;
-}
-function openProxyUrl(value,title){
-  const url=normalizeProxyUrl(value);
-  if(!url){proxyMessage.textContent='Enter a complete website address beginning with http:// or https://.';return false}
-  proxyUrl.value=url;
-  nebulaViewerTitle.textContent=title||new URL(url).hostname;
-  proxyMessage.textContent='Loading '+new URL(url).hostname+' through Nebula’s backend…';
-  proxyFrame.src='/api/browse?url='+encodeURIComponent(url);
-  return true;
-}
-function renderNebulaResults(items,sourceLabel){
-  nebulaResults.replaceChildren();
-  if(!items.length){nebulaResults.innerHTML='<div class="nebula-empty">No results found. Try a different search.</div>';return}
-  items.forEach(item=>{
-    const card=document.createElement('article');card.className='nebula-result';
-    const heading=document.createElement('h3');const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener noreferrer';link.textContent=item.title||'Untitled result';heading.appendChild(link);
-    const url=document.createElement('div');url.className='nebula-result-url';url.textContent=item.url||'';
-    const desc=document.createElement('p');desc.textContent=item.description||'No summary available.';
-    const actions=document.createElement('div');actions.className='nebula-result-actions';
-    const view=document.createElement('button');view.type='button';view.textContent='Open in viewer';view.onclick=()=>openProxyUrl(item.url,item.title);
-    const tab=document.createElement('button');tab.type='button';tab.textContent='Open new tab ↗';tab.onclick=()=>window.open(item.url,'_blank','noopener,noreferrer');
-    actions.append(view,tab);card.append(heading,url,desc,actions);nebulaResults.appendChild(card);
-  });
-  proxyMessage.textContent=items.length+' results from '+sourceLabel+'. Select “Open in viewer” to try viewing a page here.';
-}
-async function searchNebula(query){
-  const directUrl=normalizeProxyUrl(query);
-  if(directUrl){nebulaResults.replaceChildren();openProxyUrl(directUrl);return}
-  if(!query.trim())return;
-  nebulaResults.innerHTML='<div class="nebula-empty">Searching the web…</div>';
-  proxyMessage.textContent='Searching with Nebula…';
-  try{
-    const response=await fetch('/api/search?q='+encodeURIComponent(query),{headers:{Accept:'application/json'}});
-    if(!response.ok)throw new Error('Search API is not configured or is unavailable.');
-    const data=await response.json();
-    if(Array.isArray(data.results)&&data.results.length){renderNebulaResults(data.results,'Nebula web search');return}
-    nebulaResults.innerHTML='<div class="nebula-empty">No web results found. Try a different search or enter a full website address.</div>';
-    proxyMessage.textContent='No results found.';
-  }catch(error){
-    nebulaResults.innerHTML='<div class="nebula-empty">Web search is not configured yet. Enter a full website address to open it in the viewer, or use “Search whole web” to search in a new tab.</div>';
-    proxyMessage.textContent='Configure BRAVE_SEARCH_API_KEY on the server to enable search results.';
-  }
-}
-proxyForm.onsubmit=e=>{e.preventDefault();searchNebula(proxyUrl.value)};
-document.getElementById('proxyNewTab').onclick=()=>{
-  const query=proxyUrl.value.trim();
-  if(!query){proxyMessage.textContent='Enter a search query first.';return}
-  const url=normalizeProxyUrl(query)||('https://duckduckgo.com/?q='+encodeURIComponent(query));
-  const tab=window.open(url,'_blank','noopener,noreferrer');
-  proxyMessage.textContent=tab?'Opened the search in a separate tab.':'Pop-up blocked. Allow pop-ups or try again.';
-};
-document.getElementById('nebulaHome').onclick=()=>{
-  proxyFrame.src='about:blank';nebulaViewerTitle.textContent='Page viewer';
-  proxyMessage.textContent='Viewer cleared. Search for another topic or URL.';
-};
-document.getElementById('proxyBack').onclick=()=>{
-  proxyFrame.src='about:blank';
-  document.getElementById('proxy').classList.add('hidden');
-  home.classList.remove('hidden');
-};
-document.getElementById('back').onclick=()=>{
-  battle.classList.add('hidden');
-  home.classList.remove('hidden');
-};
-
-
-document.getElementById('search').oninput=e=>{
-  const q=e.target.value.toLowerCase();
-
-  document.querySelectorAll('.game').forEach(g=>{
-    g.style.display=
-      (g.dataset.name||'').toLowerCase().includes(q)
-      ? ''
-      : 'none';
-  });
-};
-
-
-const c=document.getElementById('game');
-const ctx=c.getContext('2d');
-
-const W=c.width;
-const H=c.height;
-
-const hpEl=document.getElementById('hp');
-const ammoEl=document.getElementById('ammo');
-const enEl=document.getElementById('enemies');
-const killsEl=document.getElementById('kills');
-const stormEl=document.getElementById('storm');
-const status=document.getElementById('status');
-
-
-let keys=new Set();
-
-let mouse={
-  x:W/2,
-  y:H/2,
-  down:false
-};
-
-let player;
-let bots;
-let bullets;
-let loot;
-let particles;
-
-let kills;
-let ammo;
-
-let stormRadius;
-let stormTimer;
-let fireCooldown;
-
-let gameOver;
-let last=0;
-
-
-const rand=(a,b)=>
-  Math.random()*(b-a)+a;
-
-
-const dist=(a,b)=>
-  Math.hypot(a.x-b.x,a.y-b.y);
-
-
-function reset(){
-
-  player={
-    x:W/2,
-    y:H/2,
-    r:13,
-    hp:100,
-    speed:190,
-    angle:0
-  };
-
-  bots=[];
-  bullets=[];
-  loot=[];
-  particles=[];
-
-  kills=0;
-  ammo=30;
-
-  stormRadius=215;
-  stormTimer=0;
-  fireCooldown=0;
-
-  gameOver=false;
-
-  status.textContent=
-    'Drop in! Find loot and survive the storm.';
-
-
-  for(let i=0;i<12;i++){
-
-    let x,y;
-
-    do{
-
-      x=rand(35,W-35);
-      y=rand(35,H-35);
-
-    }while(
-      Math.hypot(
-        x-W/2,
-        y-H/2
-      )<100
-    );
-
-
-    bots.push({
-      x,
-      y,
-      r:11,
-      hp:50,
-      speed:rand(35,65),
-      cool:rand(.2,1.5),
-      angle:0
-    });
-
-  }
-
-
-  for(let i=0;i<9;i++){
-
-    loot.push({
-      x:rand(30,W-30),
-      y:rand(30,H-30),
-      type:
-        Math.random()<.55
-        ? 'ammo'
-        : 'med'
-    });
-
-  }
-
-  updateHud();
-}
-
-
-function updateHud(){
-
-  hpEl.textContent=
-    Math.max(0,Math.ceil(player.hp));
-
-  ammoEl.textContent=ammo;
-
-  enEl.textContent=bots.length;
-
-  killsEl.textContent=kills;
-
-  stormEl.textContent=
-    Math.max(
-      0,
-      Math.round(stormRadius/215*100)
-    )+'%';
-
-}
-
-
-function shoot(owner,x,y){
-
-  if(owner==='player' && ammo<=0)
-    return;
-
-  if(owner==='player')
-    ammo--;
-
-
-  const src=
-    owner==='player'
-    ? player
-    : {x,y};
-
-
-  const a=
-    owner==='player'
-    ? player.angle
-    : Math.atan2(
-        player.y-y,
-        player.x-x
-      );
-
-
-  bullets.push({
-
-    x:src.x+Math.cos(a)*15,
-
-    y:src.y+Math.sin(a)*15,
-
-    vx:Math.cos(a)*500,
-
-    vy:Math.sin(a)*500,
-
-    life:1.1,
-
-    owner,
-
-    dmg:
-      owner==='player'
-      ? 25
-      : 10
-
-  });
-
-}
-
-
-function explode(x,y){
-
-  for(let i=0;i<8;i++){
-
-    particles.push({
-
-      x,
-      y,
-
-      vx:rand(-80,80),
-
-      vy:rand(-80,80),
-
-      life:.35
-
-    });
-
-  }
-
-}
-
-
-function update(dt){
-
-  if(
-    battle.classList.contains('hidden')
-    || gameOver
-  )
-    return;
-
-
-  stormTimer+=dt;
-
-  fireCooldown=
-    Math.max(
-      0,
-      fireCooldown-dt
-    );
-
-
-  if(stormTimer>12){
-
-    stormRadius=
-      Math.max(
-        70,
-        stormRadius-dt*2.5
-      );
-
-  }
-
-
-  let dx=0;
-  let dy=0;
-
-
-  // Correct WASD movement
-
-  if(
-    keys.has('w')
-    || keys.has('arrowup')
-  )
-    dy--;
-
-
-  if(
-    keys.has('s')
-    || keys.has('arrowdown')
-  )
-    dy++;
-
-
-  if(
-    keys.has('a')
-    || keys.has('arrowleft')
-  )
-    dx--;
-
-
-  if(
-    keys.has('d')
-    || keys.has('arrowright')
-  )
-    dx++;
-
-
-  const m=
-    Math.hypot(dx,dy)||1;
-
-
-  player.x+=
-    dx/m*
-    player.speed*
-    dt;
-
-
-  player.y+=
-    dy/m*
-    player.speed*
-    dt;
-
-
-  player.x=
-    Math.max(
-      15,
-      Math.min(W-15,player.x)
-    );
-
-
-  player.y=
-    Math.max(
-      15,
-      Math.min(H-15,player.y)
-    );
-
-
-  player.angle=
-    Math.atan2(
-      mouse.y-player.y,
-      mouse.x-player.x
-    );
-
-
-  if(
-    mouse.down
-    && fireCooldown<=0
-  ){
-
-    shoot('player');
-
-    fireCooldown=.13;
-
-  }
-
-
-  // Storm damage
-
-  if(
-    Math.hypot(
-      player.x-W/2,
-      player.y-H/2
-    )>stormRadius
-  ){
-
-    player.hp-=dt*5;
-
-  }
-
-
-  // Bots
-
-  for(const b of bots){
-
-    b.cool-=dt;
-
-
-    const a=
-      Math.atan2(
-        player.y-b.y,
-        player.x-b.x
-      );
-
-
-    b.angle=a;
-
-
-    const d=
-      dist(b,player);
-
-
-    if(d>145){
-
-      b.x+=
-        Math.cos(a)*
-        b.speed*
-        dt;
-
-      b.y+=
-        Math.sin(a)*
-        b.speed*
-        dt;
-
-    }
-
-
-    if(
-      d<270
-      && b.cool<=0
-    ){
-
-      shoot(
-        'bot',
-        b.x,
-        b.y
-      );
-
-      b.cool=
-        rand(.9,1.8);
-
-    }
-
-
-    if(
-      Math.hypot(
-        b.x-W/2,
-        b.y-H/2
-      )>stormRadius
-    ){
-
-      b.hp-=dt*4;
-
-    }
-
-  }
-
-
-  // Bullets
-
-  for(
-    let i=bullets.length-1;
-    i>=0;
-    i--
-  ){
-
-    const b=bullets[i];
-
-    b.x+=b.vx*dt;
-    b.y+=b.vy*dt;
-
-    b.life-=dt;
-
-
-    if(
-      b.life<=0
-      || b.x<0
-      || b.x>W
-      || b.y<0
-      || b.y>H
-    ){
-
-      bullets.splice(i,1);
-
-      continue;
-
-    }
-
-
-    // Player bullets hit bots
-
-    if(b.owner==='player'){
-
-      for(
-        let j=bots.length-1;
-        j>=0;
-        j--
-      ){
-
-        if(
-          dist(b,bots[j])
-          <
-          bots[j].r+4
-        ){
-
-          bots[j].hp-=b.dmg;
-
-          explode(b.x,b.y);
-
-          bullets.splice(i,1);
-
-
-          if(bots[j].hp<=0){
-
-            loot.push({
-
-              x:bots[j].x,
-
-              y:bots[j].y,
-
-              type:
-                Math.random()<.5
-                ? 'ammo'
-                : 'med'
-
-            });
-
-
-            bots.splice(j,1);
-
-            kills++;
-
-          }
-
-          break;
-
-        }
-
-      }
-
-    }
-
-
-    // Bot bullets hit player
-
-    else if(
-      dist(b,player)
-      <
-      player.r+4
-    ){
-
-      player.hp-=b.dmg;
-
-      explode(b.x,b.y);
-
-      bullets.splice(i,1);
-
-    }
-
-  }
-
-
-  // Loot
-
-  for(
-    let i=loot.length-1;
-    i>=0;
-    i--
-  ){
-
-    if(
-      dist(player,loot[i])<24
-    ){
-
-      if(loot[i].type==='ammo'){
-
-        ammo=
-          Math.min(
-            60,
-            ammo+12
-          );
-
-      }
-
-      else{
-
-        player.hp=
-          Math.min(
-            100,
-            player.hp+25
-          );
-
-      }
-
-      loot.splice(i,1);
-
-    }
-
-  }
-
-
-  // Particles
-
-  for(
-    let i=particles.length-1;
-    i>=0;
-    i--
-  ){
-
-    const p=particles[i];
-
-    p.x+=p.vx*dt;
-    p.y+=p.vy*dt;
-
-    p.life-=dt;
-
-
-    if(p.life<=0)
-      particles.splice(i,1);
-
-  }
-
-
-  // Game over
-
-  if(player.hp<=0){
-
-    gameOver=true;
-
-    status.textContent=
-      '💀 You were eliminated. Press Restart to drop again.';
-
-  }
-
-  else if(!bots.length){
-
-    gameOver=true;
-
-    status.textContent=
-      '🏆 Victory! You cleared the island.';
-
-  }
-
-
-  updateHud();
-
-}
-
-
-function draw(){
-
-  ctx.clearRect(
-    0,
-    0,
-    W,
-    H
-  );
-
-
-  // Ground
-
-  ctx.fillStyle='#315b35';
-
-  ctx.fillRect(
-    0,
-    0,
-    W,
-    H
-  );
-
-
-  // Grid
-
-  ctx.strokeStyle=
-    'rgba(255,255,255,.06)';
-
-
-  for(
-    let x=0;
-    x<W;
-    x+=32
-  ){
-
-    ctx.beginPath();
-
-    ctx.moveTo(x,0);
-
-    ctx.lineTo(x,H);
-
-    ctx.stroke();
-
-  }
-
-
-  for(
-    let y=0;
-    y<H;
-    y+=32
-  ){
-
-    ctx.beginPath();
-
-    ctx.moveTo(0,y);
-
-    ctx.lineTo(W,y);
-
-    ctx.stroke();
-
-  }
-
-
-  // Storm
-
-  ctx.save();
-
-  ctx.fillStyle=
-    'rgba(90,40,120,.28)';
-
-  ctx.fillRect(
-    0,
-    0,
-    W,
-    H
-  );
-
-
-  ctx.globalCompositeOperation=
-    'destination-out';
-
-
-  ctx.beginPath();
-
-  ctx.arc(
-    W/2,
-    H/2,
-    stormRadius,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-  ctx.restore();
-
-
-  ctx.strokeStyle=
-    'rgba(210,120,255,.9)';
-
-  ctx.lineWidth=4;
-
-  ctx.beginPath();
-
-  ctx.arc(
-    W/2,
-    H/2,
-    stormRadius,
-    0,
-    Math.PI*2
-  );
-
-  ctx.stroke();
-
-
-  // Loot
-
-  for(const l of loot){
-
-    ctx.fillStyle=
-      l.type==='ammo'
-      ? '#f5c542'
-      : '#43d17a';
-
-
-    ctx.fillRect(
-      l.x-7,
-      l.y-7,
-      14,
-      14
-    );
-
-
-    ctx.fillStyle='#111';
-
-    ctx.font='10px sans-serif';
-
-    ctx.textAlign='center';
-
-    ctx.fillText(
-      l.type==='ammo'
-      ? 'A'
-      : '+',
-      l.x,
-      l.y+4
-    );
-
-  }
-
-
-  // Bots
-
-  for(const b of bots){
-
-    ctx.save();
-
-    ctx.translate(
-      b.x,
-      b.y
-    );
-
-    ctx.rotate(b.angle);
-
-
-    ctx.fillStyle='#d85b5b';
-
-    ctx.beginPath();
-
-    ctx.arc(
-      0,
-      0,
-      b.r,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-
-
-    ctx.fillStyle='#222';
-
-    ctx.fillRect(
-      5,
-      -3,
-      14,
-      6
-    );
-
-
-    ctx.restore();
-
-
-    // Bot health
-
-    ctx.fillStyle='#222';
-
-    ctx.fillRect(
-      b.x-12,
-      b.y-17,
-      24,
-      3
-    );
-
-
-    ctx.fillStyle='#6ee16e';
-
-    ctx.fillRect(
-      b.x-12,
-      b.y-17,
-      24*
-      Math.max(
-        0,
-        b.hp/50
-      ),
-      3
-    );
-
-  }
-
-
-  // Bullets
-
-  for(const b of bullets){
-
-    ctx.fillStyle=
-      b.owner==='player'
-      ? '#ffe36b'
-      : '#ff8b8b';
-
-
-    ctx.beginPath();
-
-    ctx.arc(
-      b.x,
-      b.y,
-      3,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-
-  }
-
-
-  // Player
-
-  ctx.save();
-
-  ctx.translate(
-    player.x,
-    player.y
-  );
-
-  ctx.rotate(player.angle);
-
-
-  ctx.fillStyle='#4d8cff';
-
-  ctx.beginPath();
-
-  ctx.arc(
-    0,
-    0,
-    player.r,
-    0,
-    Math.PI*2
-  );
-
-  ctx.fill();
-
-
-  ctx.fillStyle='#202b44';
-
-  ctx.fillRect(
-    7,
-    -4,
-    18,
-    8
-  );
-
-
-  ctx.restore();
-
-
-  // Particles
-
-  for(const p of particles){
-
-    ctx.globalAlpha=
-      Math.max(
-        0,
-        p.life/.35
-      );
-
-    ctx.fillStyle='#ffd36b';
-
-    ctx.beginPath();
-
-    ctx.arc(
-      p.x,
-      p.y,
-      3,
-      0,
-      Math.PI*2
-    );
-
-    ctx.fill();
-
-    ctx.globalAlpha=1;
-
-  }
-
-
-  // Game over screen
-
-  if(gameOver){
-
-    ctx.fillStyle=
-      'rgba(0,0,0,.6)';
-
-    ctx.fillRect(
-      0,
-      0,
-      W,
-      H
-    );
-
-
-    ctx.fillStyle='#fff';
-
-    ctx.textAlign='center';
-
-    ctx.font=
-      'bold 32px system-ui';
-
-
-    ctx.fillText(
-      !bots.length
-      ? 'VICTORY'
-      : 'ELIMINATED',
-      W/2,
-      H/2
-    );
-
-
-    ctx.font=
-      '16px system-ui';
-
-
-    ctx.fillText(
-      'Press Restart to play again',
-      W/2,
-      H/2+32
-    );
-
-  }
-
-}
-
-
-// Keyboard controls
-
-window.addEventListener(
-  'keydown',
-  e=>{
-
-    const k=
-      e.key.toLowerCase();
-
-
-    if([
-      'w',
-      'a',
-      's',
-      'd',
-      'arrowup',
-      'arrowdown',
-      'arrowleft',
-      'arrowright',
-      'r'
-    ].includes(k)){
-
-      e.preventDefault();
-
-    }
-
-
-    keys.add(k);
-
-
-    if(
-      k==='r'
-      && ammo<30
-    ){
-
-      ammo=30;
-
-    }
-
-  }
-);
-
-
-window.addEventListener(
-  'keyup',
-  e=>{
-    keys.delete(
-      e.key.toLowerCase()
-    );
-  }
-);
-
-
-// Mouse controls
-
-c.addEventListener(
-  'pointermove',
-  e=>{
-
-    const r=
-      c.getBoundingClientRect();
-
-
-    mouse.x=
-      (e.clientX-r.left)
-      *W/r.width;
-
-
-    mouse.y=
-      (e.clientY-r.top)
-      *H/r.height;
-
-  }
-);
-
-
-c.addEventListener(
-  'pointerdown',
-  e=>{
-
-    mouse.down=true;
-
-    c.setPointerCapture(
-      e.pointerId
-    );
-
-  }
-);
-
-
-c.addEventListener(
-  'pointerup',
-  ()=>{
-    mouse.down=false;
-  }
-);
-
-
-c.addEventListener(
-  'pointercancel',
-  ()=>{
-    mouse.down=false;
-  }
-);
-
-
-document.getElementById(
-  'restart'
-).onclick=reset;
-
-
-
-const clicker=document.getElementById('clicker');
-const clickerButton=document.getElementById('clickerButton');
-const clickerCoinsEl=document.getElementById('clickerCoins');
-const clickerPowerEl=document.getElementById('clickerPower');
-const clickerAutoEl=document.getElementById('clickerAuto');
-const clickerTotalEl=document.getElementById('clickerTotal');
-const clickerStatus=document.getElementById('clickerStatus');
-const powerUpgrade=document.getElementById('clickerUpgradePower');
-const autoUpgrade=document.getElementById('clickerUpgradeAuto');
-const multiplierUpgrade=document.getElementById('clickerUpgradeMultiplier');
-
-let clickerData={coins:0,power:1,auto:0,total:0,powerCost:25,autoCost:50,multiplierCost:250};
-try{
-  const saved=JSON.parse(localStorage.getItem('gamehubClicker'));
-  if(saved) clickerData={...clickerData,...saved};
-}catch(e){}
-
-function saveClicker(){
-  localStorage.setItem('gamehubClicker',JSON.stringify(clickerData));
-}
-function formatCoins(n){
-  if(n>=1000000000)return(n/1000000000).toFixed(1)+'B';
-  if(n>=1000000)return(n/1000000).toFixed(1)+'M';
-  if(n>=1000)return(n/1000).toFixed(1)+'K';
-  return Math.floor(n).toString();
-}
-function updateClicker(){
-  clickerCoinsEl.textContent=formatCoins(clickerData.coins);
-  clickerPowerEl.textContent=clickerData.power;
-  clickerAutoEl.textContent=clickerData.auto;
-  clickerTotalEl.textContent=clickerData.total;
-  powerUpgrade.textContent='Upgrade • '+formatCoins(clickerData.powerCost)+' coins';
-  autoUpgrade.textContent='Buy • '+formatCoins(clickerData.autoCost)+' coins';
-  multiplierUpgrade.textContent='Buy • '+formatCoins(clickerData.multiplierCost)+' coins';
-  powerUpgrade.disabled=clickerData.coins<clickerData.powerCost;
-  autoUpgrade.disabled=clickerData.coins<clickerData.autoCost;
-  multiplierUpgrade.disabled=clickerData.coins<clickerData.multiplierCost;
-}
-document.querySelector('[data-open="clicker"]').onclick=()=>{
-  home.classList.add('hidden'); battle.classList.add('hidden'); clicker.classList.remove('hidden'); updateClicker();
-};
-document.getElementById('clickerBack').onclick=()=>{
-  clicker.classList.add('hidden'); home.classList.remove('hidden');
-};
-clickerButton.onclick=()=>{
-  clickerData.coins+=clickerData.power;
-  clickerData.total++;
-  clickerStatus.textContent='+'+clickerData.power+' coins! Keep going!';
-  clickerButton.style.transform='translateY(8px) scale(.97)';
-  setTimeout(()=>clickerButton.style.transform='',80);
-  saveClicker(); updateClicker();
-};
-powerUpgrade.onclick=()=>{
-  if(clickerData.coins<clickerData.powerCost)return;
-  clickerData.coins-=clickerData.powerCost;
-  clickerData.power++;
-  clickerData.powerCost=Math.ceil(clickerData.powerCost*1.65);
-  clickerStatus.textContent='💪 Click power upgraded!';
-  saveClicker(); updateClicker();
-};
-autoUpgrade.onclick=()=>{
-  if(clickerData.coins<clickerData.autoCost)return;
-  clickerData.coins-=clickerData.autoCost;
-  clickerData.auto++;
-  clickerData.autoCost=Math.ceil(clickerData.autoCost*1.8);
-  clickerStatus.textContent='🤖 Auto clicker activated!';
-  saveClicker(); updateClicker();
-};
-multiplierUpgrade.onclick=()=>{
-  if(clickerData.coins<clickerData.multiplierCost)return;
-  clickerData.coins-=clickerData.multiplierCost;
-  clickerData.power*=2;
-  clickerData.multiplierCost=Math.ceil(clickerData.multiplierCost*2.5);
-  clickerStatus.textContent='🚀 Super Click doubled your power!';
-  saveClicker(); updateClicker();
-};
-setInterval(()=>{
-  if(clickerData.auto>0){
-    clickerData.coins+=clickerData.auto;
-    saveClicker(); updateClicker();
-  }
-},1000);
-updateClicker();
-
-
-/* Extra GameHub mini-games */
-const miniSections=['reaction','memory','meteor','pong'];
-document.querySelectorAll('.miniBack').forEach(btn=>{
-  btn.onclick=()=>{
-    miniSections.forEach(id=>document.getElementById(id).classList.add('hidden'));
-    home.classList.remove('hidden');
-  };
+// Logo returns home
+document.getElementById('logoHome').addEventListener('click', e => {
+  e.preventDefault();
+  if (window.GH) GH.go('home');
 });
-function openMini(id){
-  home.classList.add('hidden');
-  battle.classList.add('hidden');
-  clicker.classList.add('hidden');
-  miniSections.forEach(x=>document.getElementById(x).classList.add('hidden'));
-  document.getElementById(id).classList.remove('hidden');
-}
-
-/* Reaction Rush */
-const reactionButton=document.getElementById('reactionButton');
-const reactionMessage=document.getElementById('reactionMessage');
-const reactionScore=document.getElementById('reactionScore');
-let reactionTimer=null,reactionStart=0,reactionReady=false,reactionBest=Number(localStorage.getItem('reactionBest')||0);
-function reactionReset(){
-  clearTimeout(reactionTimer); reactionReady=false;
-  reactionButton.textContent='START'; reactionButton.style.background='#6366f1';
-  reactionMessage.textContent='Click Start, wait for GREEN, then click the big button!';
-  reactionScore.textContent='Best: '+(reactionBest?reactionBest+' ms':'--');
-}
-reactionButton.onclick=()=>{
-  if(!reactionReady && reactionButton.textContent==='START'){
-    reactionButton.textContent='WAIT...'; reactionButton.style.background='#b91c1c';
-    reactionMessage.textContent='Do NOT click yet!';
-    reactionTimer=setTimeout(()=>{
-      reactionReady=true; reactionStart=performance.now();
-      reactionButton.textContent='CLICK!'; reactionButton.style.background='#16a34a';
-      reactionMessage.textContent='GO GO GO!';
-    },700+Math.random()*2500);
-  }else if(!reactionReady && reactionButton.textContent==='WAIT...'){
-    clearTimeout(reactionTimer); reactionButton.textContent='TOO EARLY!'; reactionMessage.textContent='You clicked before green. Try again!'; reactionButton.style.background='#f59e0b';
-    setTimeout(reactionReset,900);
-  }else if(reactionReady){
-    const ms=Math.round(performance.now()-reactionStart);
-    reactionScore.textContent=ms+' ms • Best: '+(reactionBest?reactionBest+' ms':'--');
-    reactionMessage.textContent=ms<250?'🔥 Lightning fast!':ms<400?'⚡ Nice reaction!':'👍 Good run!';
-    if(!reactionBest||ms<reactionBest){reactionBest=ms;localStorage.setItem('reactionBest',ms);reactionScore.textContent=ms+' ms • NEW BEST!';}
-    reactionReady=false; reactionButton.textContent='PLAY AGAIN'; reactionButton.style.background='#6366f1';
-  }else reactionReset();
-};
-document.querySelector('[data-open="reaction"]').onclick=()=>{openMini('reaction');reactionReset();};
-
-/* Memory Match */
-const memoryBoard=document.getElementById('memoryBoard'), memoryMoves=document.getElementById('memoryMoves'), memoryPairs=document.getElementById('memoryPairs'), memoryStatus=document.getElementById('memoryStatus');
-let memoryDeck=[],memoryOpen=[],memoryBusy=false,memoryMoveCount=0,memoryPairCount=0;
-function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
-function memoryReset(){
-  memoryDeck=shuffle(['🍎','🍎','🚀','🚀','👾','👾','🐧','🐧','⚽','⚽','🎮','🎮','🌟','🌟','🍕','🍕'].map((v,i)=>({v,i,found:false})));
-  memoryOpen=[];memoryBusy=false;memoryMoveCount=0;memoryPairCount=0;memoryStatus.textContent='Find all the matching pairs!';renderMemory();
-}
-function renderMemory(){
-  memoryBoard.innerHTML='';
-  memoryDeck.forEach(card=>{
-    const b=document.createElement('button'); b.type='button';
-    b.textContent=(card.found||memoryOpen.includes(card.i))?card.v:'?';
-    b.style.cssText='height:90px;border:0;border-radius:12px;background:'+(card.found?'#166534':'#374151')+';color:#fff;font-size:32px;font-weight:800;cursor:pointer';
-    b.onclick=()=>flipMemory(card.i); memoryBoard.appendChild(b);
-  });
-  memoryMoves.textContent=memoryMoveCount;memoryPairs.textContent=memoryPairCount;
-}
-function flipMemory(i){
-  if(memoryBusy||memoryDeck[i].found||memoryOpen.includes(i))return;
-  memoryOpen.push(i);renderMemory();
-  if(memoryOpen.length===2){
-    memoryMoveCount++;
-    const [a,b]=memoryOpen;
-    if(memoryDeck[a].v===memoryDeck[b].v){
-      memoryDeck[a].found=memoryDeck[b].found=true;memoryOpen=[];memoryPairCount++;memoryStatus.textContent='✨ Match!';
-      renderMemory();
-      if(memoryPairCount===8)memoryStatus.textContent='🏆 You found every pair!';
-    }else{
-      memoryBusy=true;setTimeout(()=>{memoryOpen=[];memoryBusy=false;memoryStatus.textContent='Keep going!';renderMemory();},650);
-    }
-  }
-}
-document.querySelector('[data-open="memory"]').onclick=()=>{openMini('memory');memoryReset();};
-document.getElementById('memoryRestart').onclick=memoryReset;
-
-/* Meteor Dodge */
-const meteorCanvas=document.getElementById('meteorCanvas'),mctx=meteorCanvas.getContext('2d');
-const meteorKeys=new Set();let meteorPlayer,meteors,meteorRunning=false,meteorScoreValue=0,meteorLast=0,meteorSpawn=0,meteorAnim=0;
-let meteorBestValue=Number(localStorage.getItem('meteorBest')||0);document.getElementById('meteorBest').textContent=meteorBestValue;
-window.addEventListener('keydown',e=>meteorKeys.add(e.key.toLowerCase()));
-window.addEventListener('keyup',e=>meteorKeys.delete(e.key.toLowerCase()));
-function meteorStartGame(){
-  meteorPlayer={x:meteorCanvas.width/2,y:meteorCanvas.height-42,w:34,h:18};meteors=[];meteorScoreValue=0;meteorSpawn=0;meteorRunning=true;meteorLast=performance.now();
-  document.getElementById('meteorStatus').textContent='SURVIVE!';cancelAnimationFrame(meteorAnim);meteorLoop(meteorLast);
-}
-function meteorLoop(t){
-  if(!meteorRunning)return;
-  const dt=Math.min(.035,(t-meteorLast)/1000);meteorLast=t;meteorSpawn-=dt;
-  const speed=150+Math.min(260,meteorScoreValue*1.8);
-  if(meteorSpawn<=0){meteors.push({x:20+Math.random()*(meteorCanvas.width-40),y:-20,r:10+Math.random()*13,v:speed*(.7+Math.random()*.7)});meteorSpawn=Math.max(.18,.62-meteorScoreValue/180);}
-  if(meteorKeys.has('a')||meteorKeys.has('arrowleft'))meteorPlayer.x-=300*dt;
-  if(meteorKeys.has('d')||meteorKeys.has('arrowright'))meteorPlayer.x+=300*dt;
-  meteorPlayer.x=Math.max(20,Math.min(meteorCanvas.width-20,meteorPlayer.x));
-  meteors.forEach(m=>m.y+=m.v*dt);meteorScoreValue+=dt*10;
-  for(const m of meteors){if(Math.abs(m.x-meteorPlayer.x)<m.r+18&&Math.abs(m.y-meteorPlayer.y)<m.r+13){meteorRunning=false;const sc=Math.floor(meteorScoreValue);if(sc>meteorBestValue){meteorBestValue=sc;localStorage.setItem('meteorBest',sc);document.getElementById('meteorBest').textContent=sc;}document.getElementById('meteorScore').textContent=sc;document.getElementById('meteorStatus').textContent='💥 Meteor hit! Press Start to try again.';return;}}
-  meteors=meteors.filter(m=>m.y<meteorCanvas.height+30);document.getElementById('meteorScore').textContent=Math.floor(meteorScoreValue);
-  mctx.clearRect(0,0,meteorCanvas.width,meteorCanvas.height);mctx.fillStyle='#0b1020';mctx.fillRect(0,0,meteorCanvas.width,meteorCanvas.height);
-  mctx.fillStyle='#fff';for(let i=0;i<35;i++){const x=(i*83)%meteorCanvas.width,y=(i*47+Math.floor(t/80))%meteorCanvas.height;mctx.fillRect(x,y,2,2);}
-  mctx.fillStyle='#4d8cff';mctx.fillRect(meteorPlayer.x-17,meteorPlayer.y-9,34,18);
-  mctx.fillStyle='#ff7b45';meteors.forEach(m=>{mctx.beginPath();mctx.arc(m.x,m.y,m.r,0,Math.PI*2);mctx.fill();});
-  meteorAnim=requestAnimationFrame(meteorLoop);
-}
-document.querySelector('[data-open="meteor"]').onclick=()=>{openMini('meteor');meteorRunning=false;document.getElementById('meteorScore').textContent='0';document.getElementById('meteorStatus').textContent='Press Start to begin.';};
-document.getElementById('meteorStart').onclick=meteorStartGame;
-
-/* Mini Pong */
-const pongCanvas=document.getElementById('pongCanvas'),pctx=pongCanvas.getContext('2d'),pongKeys=new Set();
-let pongState,pongRunning=false,pongLast=0,pongAnim=0;
-function pongReset(){
-  pongState={py:pongCanvas.height/2,cy:pongCanvas.height/2,ballX:pongCanvas.width/2,ballY:pongCanvas.height/2,vx:300*(Math.random()<.5?1:-1),vy:150*(Math.random()-.5),you:0,cpu:0};
-  document.getElementById('pongYou').textContent='0';document.getElementById('pongCpu').textContent='0';
-}
-function pongServe(dir){pongState.ballX=pongCanvas.width/2;pongState.ballY=pongCanvas.height/2;pongState.vx=300*dir;pongState.vy=170*(Math.random()-.5);}
-function pongLoop(t){
-  if(!pongRunning)return;const dt=Math.min(.033,(t-pongLast)/1000);pongLast=t;
-  if(pongKeys.has('w')||pongKeys.has('arrowup'))pongState.py-=330*dt;if(pongKeys.has('s')||pongKeys.has('arrowdown'))pongState.py+=330*dt;
-  pongState.py=Math.max(35,Math.min(pongCanvas.height-35,pongState.py));
-  pongState.cy+=(pongState.ballY-pongState.cy)*Math.min(1,2.7*dt);pongState.cy=Math.max(35,Math.min(pongCanvas.height-35,pongState.cy));
-  pongState.ballX+=pongState.vx*dt;pongState.ballY+=pongState.vy*dt;
-  if(pongState.ballY<8||pongState.ballY>pongCanvas.height-8)pongState.vy*=-1;
-  if(pongState.ballX<35&&Math.abs(pongState.ballY-pongState.py)<55){pongState.ballX=35;pongState.vx=Math.abs(pongState.vx)*1.04;pongState.vy+=(pongState.ballY-pongState.py)*2;}
-  if(pongState.ballX>pongCanvas.width-35&&Math.abs(pongState.ballY-pongState.cy)<55){pongState.ballX=pongCanvas.width-35;pongState.vx=-Math.abs(pongState.vx)*1.04;pongState.vy+=(pongState.ballY-pongState.cy)*2;}
-  if(pongState.ballX<-10){pongState.cpu++;document.getElementById('pongCpu').textContent=pongState.cpu;pongServe(1);}
-  if(pongState.ballX>pongCanvas.width+10){pongState.you++;document.getElementById('pongYou').textContent=pongState.you;pongServe(-1);}
-  if(pongState.you>=7||pongState.cpu>=7){pongRunning=false;document.getElementById('pongStatus').textContent=pongState.you>=7?'🏆 You win! Press Start for a rematch.':'🤖 CPU wins! Press Start for a rematch.';return;}
-  pctx.clearRect(0,0,pongCanvas.width,pongCanvas.height);pctx.fillStyle='#0b1020';pctx.fillRect(0,0,pongCanvas.width,pongCanvas.height);
-  pctx.setLineDash([8,12]);pctx.strokeStyle='#374151';pctx.beginPath();pctx.moveTo(pongCanvas.width/2,0);pctx.lineTo(pongCanvas.width/2,pongCanvas.height);pctx.stroke();pctx.setLineDash([]);
-  pctx.fillStyle='#4d8cff';pctx.fillRect(20,pongState.py-55,12,110);pctx.fillStyle='#d85b5b';pctx.fillRect(pongCanvas.width-32,pongState.cy-55,12,110);pctx.fillStyle='#fff';pctx.beginPath();pctx.arc(pongState.ballX,pongState.ballY,8,0,Math.PI*2);pctx.fill();
-  pongAnim=requestAnimationFrame(pongLoop);
-}
-window.addEventListener('keydown',e=>pongKeys.add(e.key.toLowerCase()));window.addEventListener('keyup',e=>pongKeys.delete(e.key.toLowerCase()));
-document.querySelector('[data-open="pong"]').onclick=()=>{openMini('pong');pongReset();pongRunning=false;document.getElementById('pongStatus').textContent='Press Start to play.';};
-document.getElementById('pongStart').onclick=()=>{pongReset();pongRunning=true;document.getElementById('pongStatus').textContent='First to 7!';pongLast=performance.now();cancelAnimationFrame(pongAnim);pongAnim=requestAnimationFrame(pongLoop);};
-
-
-/* Original rhythm game: Neon Showdown */
-const rhythm=document.getElementById('rhythm'),rhythmCanvas=document.getElementById('rhythmCanvas'),rctx=rhythmCanvas.getContext('2d');
-const rhythmKeys=new Set(), rhythmButtons=document.querySelectorAll('.rhythmKey');
-const rhythmScoreEl=document.getElementById('rhythmScore'),rhythmComboEl=document.getElementById('rhythmCombo'),rhythmAccuracyEl=document.getElementById('rhythmAccuracy'),rhythmMissesEl=document.getElementById('rhythmMisses'),rhythmStatus=document.getElementById('rhythmStatus');
-let rhythmRunning=false,rhythmStartTime=0,rhythmNotes=[],rhythmHits=0,rhythmMisses=0,rhythmCombo=0,rhythmScore=0,rhythmJudged=0,rhythmAnim=0,rhythmAudio=null,rhythmLastBeat=-1;
-const rhythmBpm=128,rhythmBeat=60000/rhythmBpm,rhythmSongLength=36000,rhythmTravel=1500;
-function makeRhythmChart(){
-  const a=[];
-  for(let i=0;i<72;i++){
-    const lane=(i*7+i*i)%4;
-    a.push({t:900+i*rhythmBeat/2,lane,hit:false,miss:false});
-    if(i%8===5)a.push({t:900+i*rhythmBeat/2+rhythmBeat/4,lane:(lane+2)%4,hit:false,miss:false});
-  }
-  return a.sort((a,b)=>a.t-b.t);
-}
-function rhythmReset(){
-  rhythmRunning=false;cancelAnimationFrame(rhythmAnim);rhythmNotes=makeRhythmChart();rhythmHits=0;rhythmMisses=0;rhythmCombo=0;rhythmScore=0;rhythmJudged=0;rhythmLastBeat=-1;
-  rhythmScoreEl.textContent='0';rhythmComboEl.textContent='0';rhythmAccuracyEl.textContent='100%';rhythmMissesEl.textContent='0';rhythmStatus.textContent='Press Start, then hit the notes when they reach the line.';
-  rctx.clearRect(0,0,736,480);rctx.fillStyle='#090d1a';rctx.fillRect(0,0,736,480);rctx.fillStyle='#9ca3af';rctx.font='bold 22px system-ui';rctx.textAlign='center';rctx.fillText('NEON SHOWDOWN',368,100);rctx.font='16px system-ui';rctx.fillText('Original rhythm challenge',368,130);
-}
-function rhythmPlaySound(){
-  try{
-    if(!rhythmAudio)rhythmAudio=new (window.AudioContext||window.webkitAudioContext)();
-    const now=rhythmAudio.currentTime;
-    const beat=Math.floor((performance.now()-rhythmStartTime)/rhythmBeat);
-    if(beat!==rhythmLastBeat){rhythmLastBeat=beat;const o=rhythmAudio.createOscillator(),g=rhythmAudio.createGain();o.type='square';o.frequency.value=beat%4===0?220:110;g.gain.setValueAtTime(.035,now);g.gain.exponentialRampToValueAtTime(.001,now+.07);o.connect(g);g.connect(rhythmAudio.destination);o.start(now);o.stop(now+.08);}
-  }catch(e){}
-}
-function rhythmJudge(lane){
-  if(!rhythmRunning)return;
-  const elapsed=performance.now()-rhythmStartTime;
-  let best=null,bestAbs=Infinity;
-  for(const n of rhythmNotes)if(!n.hit&&!n.miss&&n.lane===lane){const d=Math.abs(n.t-elapsed);if(d<bestAbs){best=n;bestAbs=d;}}
-  if(!best)return;
-  if(bestAbs<=150){
-    best.hit=true;rhythmHits++;rhythmJudged++;rhythmCombo++;
-    const pts=bestAbs<=55?1000:bestAbs<=100?650:300;rhythmScore+=pts+rhythmCombo*5;
-    rhythmStatus.textContent=bestAbs<=55?'PERFECT!':bestAbs<=100?'GOOD!':'OK!';
-  }else if(bestAbs<260){
-    best.miss=true;rhythmMisses++;rhythmJudged++;rhythmCombo=0;rhythmStatus.textContent='MISS';
-  }else return;
-  updateRhythmHud();
-}
-function updateRhythmHud(){
-  rhythmScoreEl.textContent=Math.floor(rhythmScore);rhythmComboEl.textContent=rhythmCombo;rhythmMissesEl.textContent=rhythmMisses;
-  const acc=rhythmJudged?Math.round(rhythmHits/rhythmJudged*100):100;rhythmAccuracyEl.textContent=acc+'%';
-}
-function rhythmDraw(t){
-  if(!rhythmRunning)return;
-  const elapsed=t-rhythmStartTime;
-  if(elapsed>rhythmSongLength){rhythmRunning=false;rhythmStatus.textContent='🏆 Song complete! Score '+Math.floor(rhythmScore)+' • '+rhythmAccuracyEl.textContent+' accuracy';return;}
-  rhythmPlaySound();
-  rctx.clearRect(0,0,736,480);rctx.fillStyle='#090d1a';rctx.fillRect(0,0,736,480);
-  const laneW=150, left=68, hitY=390;
-  rctx.strokeStyle='rgba(255,255,255,.08)';rctx.lineWidth=1;
-  for(let i=0;i<=4;i++){rctx.beginPath();rctx.moveTo(left+i*laneW,0);rctx.lineTo(left+i*laneW,480);rctx.stroke();}
-  rctx.strokeStyle='#818cf8';rctx.lineWidth=3;rctx.beginPath();rctx.moveTo(left,hitY);rctx.lineTo(left+4*laneW,hitY);rctx.stroke();
-  const arrows=['←','↓','↑','→'];
-  rctx.textAlign='center';rctx.font='bold 30px system-ui';
-  for(let i=0;i<4;i++){rctx.fillStyle='#374151';rctx.fillRect(left+i*laneW+10,hitY+14,laneW-20,54);rctx.fillStyle='#d1d5db';rctx.fillText(arrows[i],left+i*laneW+laneW/2,hitY+51);}
-  for(const n of rhythmNotes){
-    if(!n.hit&&!n.miss&&elapsed-n.t>170){n.miss=true;rhythmMisses++;rhythmJudged++;rhythmCombo=0;}
-    if(n.hit||n.miss)continue;
-    const y=hitY-(n.t-elapsed)/rhythmTravel*hitY;
-    if(y<-30||y>480)continue;
-    rctx.fillStyle=['#60a5fa','#34d399','#fbbf24','#f472b6'][n.lane];
-    rctx.beginPath();rctx.roundRect(left+n.lane*laneW+30,y-14,laneW-60,28,8);rctx.fill();
-    rctx.fillStyle='#111827';rctx.font='bold 22px system-ui';rctx.fillText(arrows[n.lane],left+n.lane*laneW+laneW/2,y+8);
-  }
-  updateRhythmHud();rhythmAnim=requestAnimationFrame(rhythmDraw);
-}
-function rhythmStartGame(){
-  if(rhythmAudio&&rhythmAudio.state==='suspended')rhythmAudio.resume();
-  rhythmNotes=makeRhythmChart();rhythmHits=0;rhythmMisses=0;rhythmCombo=0;rhythmScore=0;rhythmJudged=0;rhythmLastBeat=-1;rhythmRunning=true;rhythmStartTime=performance.now()+800;rhythmStatus.textContent='Get ready...';cancelAnimationFrame(rhythmAnim);rhythmAnim=requestAnimationFrame(rhythmDraw);
-}
-document.querySelector('[data-open="rhythm"]').onclick=()=>{openMini('rhythm');rhythmReset();};
-document.getElementById('rhythmBack').onclick=()=>{rhythmRunning=false;cancelAnimationFrame(rhythmAnim);rhythm.classList.add('hidden');home.classList.remove('hidden');};
-document.getElementById('rhythmStart').onclick=rhythmStartGame;
-window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();const map={a:0,s:1,w:2,d:3,arrowleft:0,arrowdown:1,arrowup:2,arrowright:3};if(map[k]!==undefined){e.preventDefault();rhythmKeys.add(k);rhythmJudge(map[k]);}});
-window.addEventListener('keyup',e=>rhythmKeys.delete(e.key.toLowerCase()));
-rhythmButtons.forEach(b=>{b.addEventListener('pointerdown',()=>rhythmJudge(Number(b.dataset.lane)));});
-rhythmReset();
-
-
-/* Neon Chart Editor — live/FNF-style workflow */
-const editor=document.getElementById('editor');
-const ec=document.getElementById('editorCanvas'),ectx=ec.getContext('2d');
-const edBpmLabel=document.getElementById('edBpmLabel'),edCount=document.getElementById('edCount');
-const edTime=document.getElementById('edTime'),edStatus=document.getElementById('edStatus');
-const edAudioPlayer=document.getElementById('edAudioPlayer'),edWavFile=document.getElementById('edWavFile');
-const edLanes=document.querySelectorAll('.edLane');
-let edNotes=[],edPlaying=false,edStartedAt=0,edRAF=0,edAudioUrl=null,edImportedAudio=false,edChartLength=30,edBpm=128;
-
-function edFormatTime(sec){
-  sec=Math.max(0,sec||0);
-  const m=Math.floor(sec/60),ms=Math.floor((sec%1)*1000).toString().padStart(3,'0');
-  return m+':'+Math.floor(sec%60).toString().padStart(2,'0')+'.'+ms;
-}
-function edCurrentTime(){
-  if(!edPlaying)return edAudioPlayer&&Number.isFinite(edAudioPlayer.currentTime)?edAudioPlayer.currentTime:0;
-  return edImportedAudio?edAudioPlayer.currentTime:Math.max(0,(performance.now()-edStartedAt)/1000);
-}
-function edSetTime(sec){
-  sec=Math.max(0,Math.min(edChartLength,sec||0));
-  if(edImportedAudio&&edAudioPlayer.src)edAudioPlayer.currentTime=sec;
-  else if(!edPlaying)edStartedAt=performance.now()-sec*1000;
-  edRender();
-}
-function edAddNote(lane){
-  const t=Math.max(0,Math.min(edChartLength,edCurrentTime()));
-  const nearby=edNotes.findIndex(n=>n.lane===lane&&Math.abs(n.time-t)<0.07);
-  if(nearby>=0){
-    edNotes.splice(nearby,1);
-    edStatus.textContent='Removed note at '+edFormatTime(t)+'.';
-  }else{
-    edNotes.push({time:+t.toFixed(3),lane});
-    edNotes.sort((a,b)=>a.time-b.time);
-    edStatus.textContent='Note added at '+edFormatTime(t)+'.';
-  }
-  edRender();
-}
-function edRender(){
-  const now=edCurrentTime();
-  edTime.textContent=edFormatTime(now);
-  edCount.textContent=edNotes.length;
-  edBpmLabel.textContent=edBpm;
-  ectx.clearRect(0,0,800,420);
-  ectx.fillStyle='#090d1a';ectx.fillRect(0,0,800,420);
-  const left=70,laneW=165,hitY=330;
-  const colors=['#60a5fa','#34d399','#fbbf24','#f472b6'];
-  const arrows=['←','↓','↑','→'];
-
-  for(let i=0;i<4;i++){
-    ectx.fillStyle='rgba(255,255,255,.035)';
-    ectx.fillRect(left+i*laneW,0,laneW,420);
-    ectx.strokeStyle='rgba(255,255,255,.1)';
-    ectx.strokeRect(left+i*laneW,0,laneW,420);
-    ectx.fillStyle='#d1d5db';ectx.font='bold 24px system-ui';ectx.textAlign='center';
-    ectx.fillText(arrows[i],left+i*laneW+laneW/2,35);
-  }
-
-  ectx.strokeStyle='#818cf8';ectx.lineWidth=3;
-  ectx.beginPath();ectx.moveTo(left,hitY);ectx.lineTo(left+4*laneW,hitY);ectx.stroke();
-
-  const windowSec=4;
-  for(const n of edNotes){
-    const dy=n.time-now;
-    if(Math.abs(dy)>windowSec)continue;
-    const y=hitY-dy*(hitY/windowSec);
-    ectx.fillStyle=colors[n.lane];
-    ectx.beginPath();
-    ectx.roundRect(left+n.lane*laneW+28,y-14,laneW-56,28,8);
-    ectx.fill();
-    ectx.fillStyle='#111827';ectx.font='bold 20px system-ui';
-    ectx.fillText(arrows[n.lane],left+n.lane*laneW+laneW/2,y+7);
-  }
-
-  ectx.fillStyle='#fbbf24';
-  ectx.beginPath();ectx.arc(left+2*laneW,hitY,7,0,Math.PI*2);ectx.fill();
-
-  if(edPlaying)edRAF=requestAnimationFrame(edRender);
-}
-function edStop(){
-  edPlaying=false;
-  cancelAnimationFrame(edRAF);
-  if(edImportedAudio&&edAudioPlayer)edAudioPlayer.pause();
-  edRender();
-}
-function edPlay(){
-  if(!edImportedAudio){
-    edStatus.textContent='Load music first.';
-    return;
-  }
-  if(edAudioPlayer.currentTime>=edChartLength-0.01)edAudioPlayer.currentTime=0;
-  edPlaying=true;
-  edAudioPlayer.play().catch(()=>{edPlaying=false;edStatus.textContent='Press Play on the audio player first if your browser blocked playback.';});
-  edStatus.textContent='Charting! Press A/S/W/D with the beat.';
-  cancelAnimationFrame(edRAF);edRAF=requestAnimationFrame(edRender);
-}
-function edDownload(blob,name){
-  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();
-  setTimeout(()=>URL.revokeObjectURL(a.href),1000);
-}
-function edSave(){
-  const data={name:'Neon Chart',bpm:edBpm,length:edChartLength,notes:edNotes};
-  edDownload(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'neon-chart.json');
-  edStatus.textContent='Chart saved.';
-}
-function edLoadFile(file){
-  const r=new FileReader();
-  r.onload=()=>{
-    try{
-      const d=JSON.parse(r.result);
-      edBpm=Math.max(40,Math.min(240,+d.bpm||128));
-      edChartLength=Math.max(4,Math.min(300,+d.length||30));
-      edNotes=Array.isArray(d.notes)?d.notes.filter(n=>n&&n.lane>=0&&n.lane<4&&Number.isFinite(+n.time)&&+n.time>=0&&+n.time<=edChartLength).map(n=>({lane:+n.lane,time:+n.time})).sort((a,b)=>a.time-b.time):[];
-      edRender();edStatus.textContent='Chart loaded.';
-    }catch(err){edStatus.textContent='That file is not a valid chart JSON.';}
-  };
-  r.readAsText(file);
-}
-function edWriteWav(){
-  const sr=44100,len=Math.max(4,Math.min(300,edChartLength)),frames=Math.ceil(len*sr);
-  const buf=new ArrayBuffer(44+frames*2),v=new DataView(buf);
-  const ws=(o,str)=>{for(let i=0;i<str.length;i++)v.setUint8(o+i,str.charCodeAt(i));};
-  ws(0,'RIFF');v.setUint32(4,36+frames*2,true);ws(8,'WAVE');ws(12,'fmt ');
-  v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);
-  v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,frames*2,true);
-  const events=[];
-  const beat=60/edBpm;
-  for(let sec=0;sec<len;sec+=beat)events.push({t:sec,f:Math.abs(Math.round(sec/beat))%4===0?880:440});
-  for(const n of edNotes)events.push({t:n.time,f:[330,392,494,587][n.lane]});
-  for(let i=0;i<frames;i++){
-    const t=i/sr;let sample=0;
-    for(const e of events){const d=t-e.t;if(d>=0&&d<.055)sample+=Math.sin(2*Math.PI*e.f*d)*Math.exp(-d*70)*.18;}
-    sample=Math.max(-1,Math.min(1,sample));v.setInt16(44+i*2,sample*32767,true);
-  }
-  edDownload(new Blob([buf],{type:'audio/wav'}),'neon-chart-click-track.wav');
-  edStatus.textContent='WAV click track exported.';
-}
-async function edGetAudioType(file){
-  const bytes=new Uint8Array(await file.slice(0,12).arrayBuffer());
-  const s=(a,b)=>String.fromCharCode(...bytes.slice(a,a+b));
-  if(bytes.length>=12&&s(0,4)==='RIFF'&&s(8,4)==='WAVE')return 'audio/wav';
-  if(bytes.length>=3&&s(0,3)==='ID3')return 'audio/mpeg';
-  if(bytes.length>=2&&bytes[0]===255&&(bytes[1]&224)===224)return 'audio/mpeg';
-  return file.type||'audio/*';
-}
-document.querySelector('[data-open="editor"]').onclick=()=>{
-  openMini('editor');edRender();
-};
-document.getElementById('editorBack').onclick=()=>{edStop();editor.classList.add('hidden');home.classList.remove('hidden');};
-document.getElementById('edPlay').onclick=edPlay;
-document.getElementById('edStop').onclick=edStop;
-document.getElementById('edBack5').onclick=()=>edSetTime(edCurrentTime()-5);
-document.getElementById('edForward5').onclick=()=>edSetTime(edCurrentTime()+5);
-document.getElementById('edClear').onclick=()=>{edNotes=[];edRender();edStatus.textContent='All notes cleared.';};
-document.getElementById('edSave').onclick=edSave;
-document.getElementById('edLoad').onclick=()=>document.getElementById('edFile').click();
-document.getElementById('edFile').onchange=e=>e.target.files[0]&&edLoadFile(e.target.files[0]);
-document.getElementById('edWav').onclick=edWriteWav;
-document.getElementById('edImportWav').onclick=()=>edWavFile.click();
-edLanes.forEach(b=>b.addEventListener('pointerdown',()=>edAddNote(Number(b.dataset.lane))));
-edWavFile.onchange=async e=>{
-  const file=e.target.files[0];if(!file)return;
-  try{
-    edStop();
-    if(edAudioUrl)URL.revokeObjectURL(edAudioUrl);
-    const mime=await edGetAudioType(file);
-    edAudioUrl=URL.createObjectURL(new Blob([await file.arrayBuffer()],{type:mime}));
-    edAudioPlayer.src=edAudioUrl;edAudioPlayer.style.display='block';edImportedAudio=true;
-    edAudioPlayer.onloadedmetadata=()=>{
-      if(!Number.isFinite(edAudioPlayer.duration)||edAudioPlayer.duration<=0){
-        edImportedAudio=false;edStatus.textContent='The browser could not read that audio file.';return;
-      }
-      edChartLength=Math.max(4,Math.min(300,edAudioPlayer.duration));
-      edAudioPlayer.currentTime=0;edRender();
-      edStatus.textContent='Loaded '+file.name+' — press Play to chart it.';
-    };
-    edAudioPlayer.onended=()=>{edPlaying=false;edRender();edStatus.textContent='Song finished. Add or edit notes, then save the chart.';};
-    edAudioPlayer.onerror=()=>{edImportedAudio=false;edAudioPlayer.style.display='none';edStatus.textContent='That audio file could not be played by this browser.';};
-    edAudioPlayer.load();
-  }catch(err){edImportedAudio=false;edStatus.textContent='Could not import that audio file.';}
-  e.target.value='';
-};
-window.addEventListener('keydown',e=>{
-  if(editor.classList.contains('hidden'))return;
-  const map={a:0,s:1,w:2,d:3};
-  const k=e.key.toLowerCase();
-  if(map[k]!==undefined){
-    e.preventDefault();
-    edAddNote(map[k]);
-  }
-});
-ec.addEventListener('pointerdown',e=>{
-  if(!edImportedAudio)return;
-  const r=ec.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;
-  const left=70,laneW=165,hitY=330;
-  if(x<left||x>left+laneW*4)return;
-  const lane=Math.max(0,Math.min(3,Math.floor((x-left)/laneW)));
-  const now=edCurrentTime(),windowSec=4;
-  const approx=now-(hitY-y)*(windowSec/hitY);
-  const idx=edNotes.findIndex(n=>n.lane===lane&&Math.abs(n.time-approx)<.12);
-  if(idx>=0){edNotes.splice(idx,1);edStatus.textContent='Note removed.';edRender();}
-});
-edRender();
-
-// Game loop
-
-function loop(t){
-
-  const dt=
-    Math.min(
-      .033,
-      (t-last)/1000||0
-    );
-
-  last=t;
-
-  update(dt);
-
-  draw();
-
-  requestAnimationFrame(loop);
-
-}
-
-
-reset();
-
-requestAnimationFrame(loop);
-
-</script>
-<script>
-/* Soulbound: Pixel Quest — expanded animated pixel RPG */
-(()=>{
-const sec=document.getElementById('soulbound'),cv=document.getElementById('soulCanvas'),x=cv.getContext('2d');
-x.imageSmoothingEnabled=false;x.scale(cv.width/560,cv.height/390);
-const hpE=document.getElementById('soulHP'),lvE=document.getElementById('soulLV'),exE=document.getElementById('soulEXP'),enE=document.getElementById('soulEnemy'),st=document.getElementById('soulStatus');
-let keys=new Set(),mode='world',enemy=null,heart={x:280,y:330},player={x:280,y:300},hp=20,lv=1,exp=0,inv=0,shots=[],last=0,worldT=0,dodgeT=0,animT=0,camera={x:0,y:0},encounterCooldown=0;
-const MAPW=1800,MAPH=1200;
-let musicOn=true,musicCtx=null,musicTimer=null,musicStep=0,musicMode='world';
-const musicPatterns={world:[220,262,294,330,294,262,247,196],battle:[196,233,262,294,262,233,220,175],boss:[110,147,165,196,165,147,123,98]};
-function ensureMusic(){if(!musicCtx)musicCtx=new (window.AudioContext||window.webkitAudioContext)();if(musicCtx.state==='suspended')musicCtx.resume();}
-function tone(freq,dur,type='square',gain=.035,when=0){if(!musicCtx||!musicOn)return;const o=musicCtx.createOscillator(),g=musicCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(0.0001,musicCtx.currentTime+when);g.gain.exponentialRampToValueAtTime(gain,musicCtx.currentTime+when+.015);g.gain.exponentialRampToValueAtTime(0.0001,musicCtx.currentTime+when+dur);o.connect(g);g.connect(musicCtx.destination);o.start(musicCtx.currentTime+when);o.stop(musicCtx.currentTime+when+dur+.02)}
-function musicTick(){if(!musicOn)return;const p=musicPatterns[musicMode]||musicPatterns.world,i=musicStep++%p.length;tone(p[i],.18,'square',.028);if(i%2===0)tone(p[i]/2,.24,'triangle',.018,.02);if(musicMode==='boss'&&i%2===0)tone(70,.07,'sawtooth',.012,.01)}
-function setMusicMode(m){if(musicMode===m&&musicTimer)return;musicMode=m;ensureMusic();if(musicTimer)clearInterval(musicTimer);musicStep=0;musicTick();musicTimer=setInterval(musicTick,250)}
-function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null}if(musicCtx)musicCtx.suspend()}
-const enemies=[
-{name:'Moss Mite',hp:18,max:18,atk:1,color:'#4ade80',text:'It wiggles politely.'},
-{name:'Clockling',hp:24,max:24,atk:2,color:'#facc15',text:'It ticks nervously.'},
-{name:'Gloom Bat',hp:20,max:20,atk:2,color:'#a78bfa',text:'It refuses to look at you.'},
-{name:'Rocko',hp:30,max:30,atk:3,color:'#94a3b8',text:'Rocko is trying his best.'},
-{name:'Spark Slime',hp:26,max:26,atk:3,color:'#38bdf8',text:'It makes a tiny electric buzz.'}
-];
-const boss={name:'THE PIXEL WARDEN',hp:90,max:90,atk:5,color:'#fb7185',text:'The Warden blocks the path forward.'};
-function rnd(a,b){return Math.random()*(b-a)+a}
-function resetWorld(){mode='world';enemy=null;player={x:280,y:980};hp=20;lv=1;exp=0;shots=[];inv=0;worldT=0;animT=0;camera={x:0,y:0};encounterCooldown=2;setMusicMode('world');updateHud();st.textContent='Explore the Pixel Quest. Find the Warden in the northern fortress.'}
-function updateHud(){hpE.textContent=Math.max(0,hp);lvE.textContent=lv;exE.textContent=exp;enE.textContent=enemy?enemy.name:'—'}
-function startBattle(e){enemy={...e};mode='battle';heart={x:280,y:330};shots=[];setMusicMode(enemy.name==='THE PIXEL WARDEN'?'boss':'battle');st.textContent=enemy.name+' appears! Choose an action.';updateHud()}
-function startBoss(){startBattle(boss);st.textContent='The PIXEL WARDEN awakens!';}
-function endBattle(){mode='world';enemy=null;shots=[];heart={x:280,y:330};encounterCooldown=1.5;setMusicMode('world');updateHud()}
-function damageEnemy(n){
- enemy.hp-=n;
- if(enemy.hp<=0){
-  const gain=enemy.name==='THE PIXEL WARDEN'?50:10;exp+=gain;
-  if(exp>=30){lv++;exp-=30;hp=Math.min(20,hp+4)}
-  if(enemy.name==='THE PIXEL WARDEN'){mode='win';stopMusic();st.textContent='🏆 You cleared the Pixel Quest!'}
-  else{st.textContent=enemy.name+' was defeated! +'+gain+' EXP';mode='victory'}
-  updateHud();
- }else{st.textContent=enemy.name+' has '+enemy.hp+' HP left.';enemyTurn()}
-}
-function spawnShot(o){shots.push(o)}
-function enemyTurn(){
- mode='dodge';dodgeT=3.5;shots=[];
- const isBoss=enemy.name==='THE PIXEL WARDEN',phase=isBoss?(enemy.hp<=30?3:enemy.hp<=60?2:1):0;
- if(!isBoss){for(let i=0;i<7;i++)spawnShot({x:rnd(90,470),y:rnd(155,225),vx:rnd(-45,45),vy:rnd(45,90),r:5,type:'square'})}
- else if(phase===1){for(let i=0;i<12;i++)spawnShot({x:rnd(75,485),y:rnd(150,220),vx:rnd(-35,35),vy:rnd(55,105),r:5,type:'square'});st.textContent='Warden Pattern 1: falling pixels!'}
- else if(phase===2){for(let i=0;i<8;i++){const side=i%2?465:95;spawnShot({x:side,y:rnd(285,355),vx:i%2?-rnd(70,125):rnd(70,125),vy:rnd(-35,35),r:6,type:'orb'})}for(let i=0;i<5;i++)spawnShot({x:rnd(110,450),y:150,vx:rnd(-35,35),vy:rnd(70,120),r:5,type:'square'});st.textContent='Warden Pattern 2: crossfire!'}
- else{for(let i=0;i<10;i++){const a=Math.PI*2*i/10+rnd(-.12,.12);spawnShot({x:280+Math.cos(a)*18,y:205+Math.sin(a)*18,vx:Math.cos(a)*rnd(75,125),vy:Math.sin(a)*rnd(75,125),r:6,type:'orb'})}for(let i=0;i<6;i++)spawnShot({x:rnd(90,470),y:150,vx:rnd(-80,80),vy:rnd(80,130),r:4,type:'square'});st.textContent='Warden Pattern 3: soul burst!'}
-}
-function act(a){
- if(mode==='victory'){endBattle();return}if(mode==='win')return;if(mode!=='battle')return;
- if(a==='fight')damageEnemy(6+lv*2);
- if(a==='act'){st.textContent=enemy.text+' It seems slightly less hostile.';enemy.atk=Math.max(1,enemy.atk-1);enemyTurn()}
- if(a==='item'){if(hp<20){hp=Math.min(20,hp+8);st.textContent='You used a Pixel Snack. HP restored!';enemyTurn()}else st.textContent='Your HP is already full!'}
- if(a==='mercy'){if(enemy.name!=='THE PIXEL WARDEN'&&Math.random()<.65){st.textContent=enemy.name+' accepts your mercy!';mode='victory'}else{st.textContent='It is not ready to spare you.';enemyTurn()}}
- updateHud()
-}
-document.querySelectorAll('.soulAct').forEach(b=>b.onclick=()=>act(b.dataset.act));
-document.getElementById('soulBack').onclick=()=>{sec.classList.add('hidden');home.classList.remove('hidden');resetWorld()};
-document.querySelector('[data-open="soulbound"]').onclick=()=>{document.getElementById('home').classList.add('hidden');sec.classList.remove('hidden');resetWorld()};
-document.getElementById('soulMusic').onclick=()=>{musicOn=!musicOn;if(musicOn){setMusicMode(mode==='battle'||mode==='dodge'||mode==='victory'?(enemy&&enemy.name==='THE PIXEL WARDEN'?'boss':'battle'):'world');document.getElementById('soulMusic').textContent='🎵 Music: ON'}else{stopMusic();document.getElementById('soulMusic').textContent='🔇 Music: OFF'}};
-window.addEventListener('keydown',e=>{keys.add(e.key.toLowerCase());if(sec.classList.contains('hidden'))return;if(e.key==='Enter'&&mode==='battle')act('fight')});
-window.addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-
-function zoneName(px,py){
- if(py<300)return 'Warden Fortress';
- if(px>1200&&py<760)return 'Clockwork Ruins';
- if(px<650&&py<650)return 'Mosswood';
- if(px>650&&px<1250&&py>650)return 'Crystal Caverns';
- return 'Meadow Crossing';
-}
-function update(dt){
- if(sec.classList.contains('hidden'))return;
- animT+=dt;
- if(mode==='world'){
-  let dx=(keys.has('d')||keys.has('arrowright'))-(keys.has('a')||keys.has('arrowleft')),dy=(keys.has('s')||keys.has('arrowdown'))-(keys.has('w')||keys.has('arrowup')),m=Math.hypot(dx,dy)||1;
-  if(dx||dy){player.x+=dx/m*145*dt;player.y+=dy/m*145*dt}
-  player.x=Math.max(35,Math.min(MAPW-35,player.x));player.y=Math.max(35,Math.min(MAPH-35,player.y));
-  encounterCooldown=Math.max(0,encounterCooldown-dt);
-  camera.x=Math.max(0,Math.min(MAPW-560,player.x-280));camera.y=Math.max(0,Math.min(MAPH-390,player.y-195));
-  if(player.x>1350&&player.y<300){startBoss();return}
-  if(encounterCooldown<=0&&Math.random()<dt*.035){const e=enemies[Math.floor(Math.random()*enemies.length)];startBattle(e);return}
- }
- if(mode==='dodge'){
-  dodgeT-=dt;
-  if(dodgeT<=0){mode='battle';shots=[];heart={x:280,y:330};st.textContent=enemy.name+' finished attacking. Choose an action!';return}
-  let dx=(keys.has('d')||keys.has('arrowright'))-(keys.has('a')||keys.has('arrowleft')),dy=(keys.has('s')||keys.has('arrowdown'))-(keys.has('w')||keys.has('arrowup')),m=Math.hypot(dx,dy)||1;
-  if(dx||dy){heart.x+=dx/m*190*dt;heart.y+=dy/m*190*dt}
-  heart.x=Math.max(85,Math.min(475,heart.x));heart.y=Math.max(275,Math.min(370,heart.y));inv=Math.max(0,inv-dt);
-  for(const s of shots){s.x+=s.vx*dt;s.y+=s.vy*dt;if(inv<=0&&Math.hypot(s.x-heart.x,s.y-heart.y)<s.r+6){hp-=enemy.atk;inv=.65;updateHud();if(hp<=0){mode='gameover';st.textContent='💥 Your soul was scattered. Press Back and try again.'}else st.textContent='Ouch! Dodge the rest!'}}
- }
-}
-function rect(px,py,w,h,c){x.fillStyle=c;x.fillRect(Math.round(px),Math.round(py),w,h)}
-function spriteMite(cx,cy,a=0){const bob=Math.round(Math.sin(a*7)*2);cy+=bob;const step=Math.sin(a*10)>0?2:-2;rect(cx-16,cy-10,32,20,'#166534');rect(cx-12,cy-14,24,22,'#4ade80');rect(cx-7,cy-9,5,5,'#07110a');rect(cx+2,cy-9,5,5,'#07110a');rect(cx-8,cy+5,5,9+step,'#22c55e');rect(cx+4,cy+5,5,9-step,'#22c55e')}
-function spriteClock(cx,cy,a=0){const bob=Math.round(Math.sin(a*5)*2);cy+=bob;rect(cx-17,cy-17,34,34,'#854d0e');rect(cx-14,cy-14,28,28,'#fde047');rect(cx-9,cy-9,18,18,'#fef9c3');const q=Math.floor((a*2)%4);if(q<2){rect(cx-2,cy-7,4,9,'#713f12');rect(cx,cy,8,4,'#713f12')}else{rect(cx-7,cy-2,9,4,'#713f12');rect(cx,cy-2,4,8,'#713f12')}}
-function spriteBat(cx,cy,a=0){const flap=Math.round(Math.sin(a*12)*5);cy+=Math.round(Math.sin(a*6)*3);rect(cx-7,cy-9,14,25,'#6d28d9');rect(cx-25,cy-2-flap,18,14,'#a78bfa');rect(cx+7,cy-2+flap,18,14,'#a78bfa');rect(cx-4,cy-5,3,4,'#fff');rect(cx+3,cy-5,3,4,'#fff')}
-function spriteRock(cx,cy,a=0){const bob=Math.round(Math.sin(a*3)*1);cy+=bob;rect(cx-18,cy-13,36,27,'#475569');rect(cx-13,cy-18,22,8,'#64748b');rect(cx-11,cy-7,6,6,'#111827');rect(cx+6,cy-7,6,6,'#111827');rect(cx-6,cy+5,12,4,'#1e293b');rect(cx-21,cy+2,6,8,'#94a3b8');rect(cx+15,cy+2,6,8,'#94a3b8')}
-function spriteSlime(cx,cy,a=0){const squish=Math.round(Math.sin(a*8)*3);cy+=Math.abs(squish);rect(cx-18,cy-8,36,20-squish,'#0369a1');rect(cx-13,cy-14-squish,26,7,'#38bdf8');rect(cx-9,cy-4,6,5,'#082f49');rect(cx+4,cy-4,6,5,'#082f49');rect(cx-13,cy+12,7,5,'#22d3ee');rect(cx+6,cy+12,7,5,'#22d3ee')}
-function spriteWarden(cx,cy,a=0){const pulse=Math.round(Math.sin(a*6)*3),glow=enemy&&enemy.hp<=30?'#fef08a':'#fb7185';rect(cx-30-pulse,cy-28-pulse,60+pulse*2,56+pulse*2,'#3b0b20');rect(cx-24,cy-34,48,6,'#7f1d1d');rect(cx-35,cy-18,8,28,'#be123c');rect(cx+27,cy-18,8,28,'#be123c');rect(cx-23,cy-20,46,38,'#9f1239');rect(cx-15,cy-11,10,9,glow);rect(cx+5,cy-11,10,9,glow);rect(cx-10,cy+7,20,5,'#500724');rect(cx-18,cy+18,9,12,'#e11d48');rect(cx+9,cy+18,9,12,'#e11d48')}
-function drawHeart(){const p=Math.round(Math.sin(animT*10)*1);rect(heart.x-5,heart.y-5+p,10,10,'#ff334d');rect(heart.x-8,heart.y-2+p,16,5,'#ff334d');rect(heart.x-5,heart.y-8+p,5,5,'#ff334d');rect(heart.x+1,heart.y-8+p,5,5,'#ff334d')}
-function pixelText(t,y,size=20){x.font='bold '+size+'px monospace';x.fillStyle='#fff';x.textAlign='center';x.fillText(t,280,y)}
-function worldSprite(px,py,type){
- const sx=px-camera.x,sy=py-camera.y;
- if(type==='player'){const bob=Math.sin(animT*10)*2,step=Math.sin(animT*10)>0?2:-2;rect(sx-7,sy-10+bob,14,14,'#f472b6');rect(sx-5,sy-15+bob,10,6,'#f9a8d4');rect(sx-10,sy+3+step,5,7,'#f472b6');rect(sx+5,sy+3-step,5,7,'#f472b6')}
- else if(type==='mite')spriteMite(sx,sy,animT);
- else if(type==='clock')spriteClock(sx,sy,animT);
- else if(type==='bat')spriteBat(sx,sy,animT);
- else if(type==='rock')spriteRock(sx,sy,animT);
- else spriteSlime(sx,sy,animT);
-}
-function drawWorld(){
- x.fillStyle='#101820';x.fillRect(0,0,560,390);
- for(let yy=0;yy<MAPH;yy+=40)for(let xx=0;xx<MAPW;xx+=40){
-  const sx=xx-camera.x,sy=yy-camera.y;if(sx<-40||sx>560||sy<-40||sy>390)continue;
-  let c='#26382b';if(yy<300)c='#292331';else if(xx>1200&&yy<760)c='#30313a';else if(xx>650&&xx<1250&&yy>650)c='#18333b';else if(yy>300)c='#29432d';
-  rect(sx,sy,40,40,c);
- }
- // paths
- x.fillStyle='#5a4b39';x.fillRect(0-camera.x,880-camera.y,1350,70);x.fillRect(1150-camera.x,250-camera.y,80,700);
- // landmarks
- rect(80-camera.x,120-camera.y,170,90,'#31553b');pixelText('MOSSWOOD',45,14);
- rect(1420-camera.x,55-camera.y,300,220,'#442b43');rect(1470-camera.x,95-camera.y,200,160,'#25172d');x.strokeStyle='#a78bfa';x.strokeRect(1470-camera.x,95-camera.y,200,160);
- rect(1350-camera.x,275-camera.y,350,90,'#55525f');
- rect(770-camera.x,790-camera.y,310,170,'#1b5561');rect(820-camera.x,750-camera.y,40,40,'#67e8f9');rect(1010-camera.x,720-camera.y,50,50,'#67e8f9');
- // trees/crystals
- for(let i=0;i<28;i++){const px=(i*173)%MAPW,py=340+((i*97)%650),sx=px-camera.x,sy=py-camera.y;if(sx>-30&&sx<590&&sy>-30&&sy<420){if(px>650&&px<1250&&py>650){rect(sx-8,sy-18,16,36,'#67e8f9');rect(sx-15,sy-5,30,10,'#155e75')}else{rect(sx-5,sy-18,10,25,'#6b4428');rect(sx-18,sy-25,36,22,'#3f6f45')}}}
- worldSprite(player.x,player.y,'player');
- rect(470-camera.x,330-camera.y,70,25,'#111827');x.fillStyle='#fff';x.font='bold 11px monospace';x.textAlign='center';x.fillText('NORTH →',505-camera.x,347-camera.y);
- x.fillStyle='rgba(0,0,0,.55)';x.fillRect(8,8,210,42);x.fillStyle='#fff';x.font='bold 13px monospace';x.textAlign='left';x.fillText(zoneName(player.x,player.y),18,27);x.font='11px monospace';x.fillText('Find the fortress to the north!',18,43);
-}
-function draw(){
- x.clearRect(0,0,560,390);
- if(mode==='world'){drawWorld();return}
- x.fillStyle='#08090c';x.fillRect(0,0,560,390);
- if(mode==='battle'||mode==='dodge'||mode==='victory'){
-  pixelText(enemy?enemy.name:'BATTLE',30,20);
-  if(enemy){if(enemy.name==='Moss Mite')spriteMite(280,95,animT);else if(enemy.name==='Clockling')spriteClock(280,95,animT);else if(enemy.name==='Gloom Bat')spriteBat(280,95,animT);else if(enemy.name==='Rocko')spriteRock(280,95,animT);else if(enemy.name==='Spark Slime')spriteSlime(280,95,animT);else spriteWarden(280,95,animT)}
-  x.strokeStyle='#fff';x.lineWidth=3;x.strokeRect(70,145,420,230);
-  if(mode==='dodge'){for(const s of shots){if(s.type==='orb'){x.fillStyle=enemy&&enemy.name==='THE PIXEL WARDEN'?'#fb7185':'#f8fafc';x.beginPath();x.arc(s.x,s.y,s.r,0,Math.PI*2);x.fill()}else rect(s.x-s.r,s.y-s.r,s.r*2,s.r*2,'#f8fafc')}drawHeart();if(enemy&&enemy.name==='THE PIXEL WARDEN'){const phase=enemy.hp<=30?3:enemy.hp<=60?2:1;pixelText('PHASE '+phase,165,12)}}
-  else if(mode==='battle'){pixelText('Choose an action.',200,16);pixelText('FIGHT  ACT  ITEM  MERCY',350,14);if(enemy&&enemy.name==='THE PIXEL WARDEN'){x.fillStyle='#3f3f46';x.fillRect(170,220,220,10);x.fillStyle='#fb7185';x.fillRect(170,220,220*Math.max(0,enemy.hp/enemy.max),10)}}
-  else{pixelText('VICTORY!',270,25);pixelText('Press any action to continue.',315,14)}
- }else if(mode==='win'){pixelText('YOU WIN!',165,38);pixelText('The Pixel Quest is complete.',215,18);pixelText('Thanks for playing!',250,16)}
- else{pixelText('GAME OVER',175,34);pixelText('Press Back and try again.',225,16)}
-}
-function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;update(dt);draw();requestAnimationFrame(loop)}
-updateHud();requestAnimationFrame(loop);
-})();
-</script>
-<script src="https://unpkg.com/peerjs@1.5.4/dist/peerjs.min.js"></script><script>
-(()=>{const sec=document.getElementById('brawl'),c=document.getElementById('brawlCanvas'),x=c.getContext('2d'),st=document.getElementById('brawlStatus'),se=document.getElementById('brawlStocks'),me=document.getElementById('brawlMode'),os=document.getElementById('brawlOnlineStatus'),W=c.width,H=c.height;
-const C=[{l:'a',r:'d',j:'w',a:'f',s:'g'},{l:'arrowleft',r:'arrowright',j:'arrowup',a:'k',s:'l'},{l:'j',r:'l',j:'i',a:'o',s:'p'},{l:'n',r:'m',j:'h',a:'u',s:'y'}],cols=['#38bdf8','#fb7185','#facc15','#a78bfa'],names=['Bolt','Nova','Pixel','Echo'],ps=[{x:330,y:405,w:240,h:18},{x:100,y:310,w:170,h:16},{x:630,y:310,w:170,h:16},{x:405,y:245,w:90,h:14}];
-let keys=new Set(),fs=[],parts=[],run=false,win=null,last=0,mode='local',slot=0,peer=null,conns=[],room='',sendT=0,stateT=0,rin=[{},{},{},{}],dtG=.016,playerCount=1;
-const mk=i=>({id:i,x:170+i*185,y:200,vx:0,vy:0,p:0,stocks:3,jumps:2,face:i%2?-1:1,atk:0,cd:0,sp:0,inv:0,dead:0,jk:0,ak:0,sk:0});
-const inp=i=>{const q=C[i];return{l:keys.has(q.l),r:keys.has(q.r),j:keys.has(q.j),a:keys.has(q.a),s:keys.has(q.s)}};
-function reset(){fs=[0,1,2,3].map(mk);for(let i=playerCount;i<4;i++)fs[i].dead=1;run=false;win=null;parts=[];st.textContent='Press Start Match.';se.textContent='3';me.textContent=mode==='local'?'Local 1–4 Player':'Online Room '+room+' • You are P'+(slot+1)}
-function burst(f){for(let i=0;i<10;i++){let a=Math.random()*6.283,s=50+Math.random()*150;parts.push({x:f.x,y:f.y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:.35,c:cols[f.id]})}}
-function ko(f){f.stocks--;burst(f);if(f.stocks<=0)f.dead=1;else{f.x=170+f.id*185;f.y=120;f.vx=f.vy=0;f.p=0;f.jumps=2;f.inv=1.5}}
-function hit(a,b,d,k){b.p+=d;b.vx+=k*a.face*(1+b.p/100);b.vy-=k*.45*(1+b.p/100);burst(b)}
-function atk(f){if(f.atk||f.cd||f.dead)return;f.atk=.15;f.cd=.25;for(const b of fs)if(b!==f&&!b.dead&&b.inv<=0&&Math.abs(b.x-f.x)<58&&Math.abs(b.y-f.y)<52)hit(f,b,7,170)}
-function sp(f){if(f.sp||f.cd||f.dead)return;f.sp=.25;f.cd=.6;f.vx+=f.face*300;for(const b of fs)if(b!==f&&!b.dead&&b.inv<=0&&Math.abs(b.x-f.x)<72&&Math.abs(b.y-f.y)<55)hit(f,b,13,300)}
-function step(f,q){if(!q)return;const L=q.l,R=q.r;if(L){f.vx-=850*dtG;f.face=-1}if(R){f.vx+=850*dtG;f.face=1}if(!L&&!R)f.vx*=Math.pow(.002,dtG);f.vx=Math.max(-250,Math.min(250,f.vx));if(q.j&&!f.jk){if(f.jumps>0){f.vy=-390;f.jumps--}f.jk=1}if(!q.j)f.jk=0;if(q.a&&!f.ak){atk(f);f.ak=1}if(!q.a)f.ak=0;if(q.s&&!f.sk){sp(f);f.sk=1}if(!q.s)f.sk=0}
-function update(dt){dtG=dt;for(const f of fs){if(f.dead)continue;step(f,mode==='local'?inp(f.id):f.id===slot?inp(f.id):rin[f.id]);f.vy+=900*dt;f.x+=f.vx*dt;f.y+=f.vy*dt;for(const p of ps)if(f.vy>=0&&f.x+14>p.x&&f.x-14<p.x+p.w&&f.y+21>=p.y&&f.y+21<=p.y+25){f.y=p.y-21;f.vy=0;f.jumps=2}f.x=Math.max(18,Math.min(W-18,f.x));if(f.y>H+60)ko(f);f.atk=Math.max(0,f.atk-dt);f.cd=Math.max(0,f.cd-dt);f.sp=Math.max(0,f.sp-dt);f.inv=Math.max(0,f.inv-dt)}for(const p of parts){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=240*dt;p.l-=dt}parts=parts.filter(p=>p.l>0);const alive=fs.filter(f=>!f.dead);if(run&&alive.length<=1){run=false;win=alive[0]||null;st.textContent=win?names[win.id]+' wins!':'Draw!';broadcast({t:'state',...state()})}se.textContent=Math.max(0,...fs.map(f=>f.stocks))}
-function state(){return{run,win:win?win.id:null,fs:fs.map(f=>({x:f.x,y:f.y,vx:f.vx,vy:f.vy,p:f.p,stocks:f.stocks,jumps:f.jumps,face:f.face,atk:f.atk,sp:f.sp,inv:f.inv,dead:f.dead}))}}
-function load(m){if(!m.fs)return;fs=m.fs.map((v,i)=>({...mk(i),...v}));run=!!m.run;win=m.win==null?null:fs[m.win];se.textContent=Math.max(0,...fs.map(f=>f.stocks));if(!run&&win)st.textContent=names[win.id]+' wins!'}
-function broadcast(m){for(const c of conns)if(c&&c.open)try{c.send(m)}catch(e){}}
-function close(){if(peer){try{peer.destroy()}catch(e){}peer=null}conns=[];rin=[{},{},{},{}]}
-function chooseCount(n){playerCount=n;document.getElementById('brawlPlayerCount').textContent=n;document.getElementById('brawlPlayerMenu').style.display='none';document.getElementById('brawlGameUI').style.display='block';mode='local';close();reset();os.textContent='Local '+n+' player mode.'}
-function host(){if(!window.Peer){os.textContent='Online library failed to load.';return}close();mode='host';slot=0;room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('pb-'+room,{debug:0});me.textContent='Online Room '+room+' • You are P1';peer.on('open',()=>{os.textContent='Room ready! Code: '+room;reset()});peer.on('connection',c=>{const s=[1,2,3].find(i=>!conns[i]);if(s===undefined){c.on('open',()=>c.close());return}conns[s]=c;c.on('open',()=>{c.send({t:'assign',slot:s});c.send({t:'state',...state()});os.textContent='Online: '+conns.filter(Boolean).length+' opponent(s) connected.'});c.on('data',m=>{if(m.t==='input')rin[s]=m.input||{}});c.on('close',()=>{conns[s]=null;rin[s]={}})});peer.on('error',e=>os.textContent='Room error: '+(e.type||'connection failed'))}
-function join(){if(!window.Peer){os.textContent='Online library failed to load.';return}const code=document.getElementById('brawlRoomInput').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){os.textContent='Enter a 6-character room code.';return}close();mode='client';room=code;slot=-1;peer=new Peer({debug:0});peer.on('open',()=>{const c=peer.connect('pb-'+code,{reliable:true});conns[0]=c;c.on('data',m=>{if(m.t==='assign'){slot=m.slot;me.textContent='Online Room '+room+' • You are P'+(slot+1);os.textContent='Connected! Waiting for host.'}else if(m.t==='state')load(m)});c.on('close',()=>os.textContent='Disconnected from host.');c.on('error',()=>os.textContent='Connection failed.')});peer.on('error',e=>os.textContent='Could not join room: '+(e.type||'unknown error'))}
-function draw(){x.clearRect(0,0,W,H);let g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,'#1b3159');g.addColorStop(1,'#080c18');x.fillStyle=g;x.fillRect(0,0,W,H);x.fillStyle='rgba(255,255,255,.08)';for(let i=0;i<18;i++)x.fillRect((i*157)%W,50+(i%4)*38,3,3);for(const p of ps){x.fillStyle='#334155';x.fillRect(p.x,p.y,p.w,p.h);x.fillStyle='#64748b';x.fillRect(p.x,p.y,p.w,4)}for(const f of fs){if(f.dead)continue;x.save();x.translate(f.x,f.y);if(f.face<0)x.scale(-1,1);x.globalAlpha=f.inv>0&&Math.floor(f.inv*12)%2?.3:1;x.fillStyle=cols[f.id];x.fillRect(-14,-21,28,42);x.fillStyle='#e2e8f0';x.fillRect(-10,-30,20,12);x.fillStyle='#111827';x.fillRect(-6,-27,4,4);x.fillRect(3,-27,4,4);x.fillStyle='#0f172a';x.fillRect(-11,15,8,9);x.fillRect(4,15,8,9);if(f.atk){x.fillStyle='#fff';x.fillRect(17,-8,30,7)}if(f.sp){x.strokeStyle='#fff';x.lineWidth=4;x.beginPath();x.arc(0,0,31,0,7);x.stroke()}x.restore();x.fillStyle='#fff';x.font='bold 12px Arial';x.textAlign='center';x.fillText(names[f.id]+' '+Math.round(f.p)+'%',f.x,f.y-42)}for(const p of parts){x.globalAlpha=p.l/.35;x.fillStyle=p.c;x.fillRect(p.x-3,p.y-3,6,6)}x.globalAlpha=1;x.fillStyle='rgba(0,0,0,.55)';x.fillRect(10,10,570,34);x.fillStyle='#fff';x.font='bold 14px Arial';x.textAlign='left';x.fillText(fs.map((f,i)=>'P'+(i+1)+' '+Math.max(0,f.stocks)).join('  •  '),20,32);if(!run){x.fillStyle='rgba(0,0,0,.48)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 34px Arial';x.fillText(win?names[win.id]+' WINS!':'PIXEL BRAWL',W/2,175);x.font='16px Arial';x.fillText(win?'Reset for another match.':mode==='local'?'Start Match below.':'Host can start the match.',W/2,205)}}
-function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;if(run&&(mode==='local'||mode==='host'))update(dt);if(mode==='host'){stateT+=dt;if(stateT>.05){stateT=0;broadcast({t:'state',...state()})}}if(mode==='client'){sendT+=dt;if(sendT>.04){sendT=0;const c=conns[0];if(c&&c.open&&slot>=0)c.send({t:'input',input:inp(slot)})}}draw();requestAnimationFrame(loop)}
-document.querySelector('[data-open="brawl"]').onclick=()=>{home.classList.add('hidden');sec.classList.remove('hidden');mode='local';close();reset();os.textContent='Host a room or enter a room code to play online.'};
-document.getElementById('brawlBack').onclick=()=>{sec.classList.add('hidden');home.classList.remove('hidden');run=false;close()};
-document.getElementById('brawlLocal').onclick=()=>{document.getElementById('brawlGameUI').style.display='none';document.getElementById('brawlPlayerMenu').style.display='block';run=false;close()};document.querySelectorAll('.brawlCount').forEach(b=>b.onclick=()=>chooseCount(+b.dataset.count));
-document.getElementById('brawlHost').onclick=host;document.getElementById('brawlJoin').onclick=join;
-document.getElementById('brawlStart').onclick=()=>{if(mode==='client'){os.textContent='Only the host can start the online match.';return}reset();run=true;st.textContent='FIGHT!';if(mode==='host')broadcast({t:'state',...state()})};
-document.getElementById('brawlReset').onclick=()=>{reset();if(mode==='host')broadcast({t:'state',...state()})};
-addEventListener('keydown',e=>{if(!sec.classList.contains('hidden'))keys.add(e.key.toLowerCase())});addEventListener('keyup',e=>keys.delete(e.key.toLowerCase()));
-reset();requestAnimationFrame(loop)})();
-</script>
-
-<script>
-(()=>{const sec=document.getElementById('br10'),c=document.getElementById('br10Canvas'),x=c.getContext('2d'),status=document.getElementById('br10Status'),countEl=document.getElementById('br10Count'),hpEl=document.getElementById('br10HP'),ammoEl=document.getElementById('br10Ammo'),killsEl=document.getElementById('br10Kills'),stormEl=document.getElementById('br10Storm');
-const W=c.width,H=c.height,C=['#38bdf8','#fb7185','#facc15','#a78bfa','#4ade80','#fb923c','#22d3ee','#e879f9','#a3e635','#f87171'];
-let mode='none',peer=null,conn=null,conns={},slot=-1,room='',running=false,last=0,sendT=0,stateT=0,keys=new Set(),mouse={x:450,y:280},shoot=false,reload=false,kills=0,world={w:1800,h:1200,storm:900},players=[],bullets=[],loot=[],particles=[];
-function mk(id){return{id,x:180+(id%5)*350,y:180+Math.floor(id/5)*500,vx:0,vy:0,hp:100,ammo:30,alive:1,kills:0,inv:0,angle:0,shootCd:0};}
-function resetWorld(){players=Array.from({length:10},(_,i)=>mk(i));bullets=[];particles=[];loot=[];kills=0;world.storm=900;running=false;syncHud();}
-function syncHud(){const me=players[slot];hpEl.textContent=me?Math.max(0,Math.ceil(me.hp)):100;ammoEl.textContent=me?me.ammo:30;killsEl.textContent=me?me.kills:kills;stormEl.textContent=Math.round(Math.max(0,world.storm/9))+'%';countEl.textContent=players.filter(p=>p.alive).length+'/10';}
-function input(){return{l:keys.has('a')||keys.has('arrowleft'),r:keys.has('d')||keys.has('arrowright'),u:keys.has('w')||keys.has('arrowup'),d:keys.has('s')||keys.has('arrowdown'),shoot,reload,angle:Math.atan2(mouse.y-H/2,mouse.x-W/2)}}
-function broadcast(m){Object.values(conns).forEach(cn=>{if(cn&&cn.open)try{cn.send(m)}catch(e){}})}
-function closeNet(){if(peer)try{peer.destroy()}catch(e){}peer=null;conn=null;conns={};slot=-1;}
-function state(){return{players,bullets,world,loot,running}}
-function load(m){if(m.players)players=m.players;if(m.bullets)bullets=m.bullets;if(m.world)world=m.world;if(m.loot)loot=m.loot;running=!!m.running;syncHud();}
-function host(){if(!window.Peer){status.textContent='Online networking failed to load.';return}closeNet();mode='host';room=Math.random().toString(36).slice(2,8).toUpperCase();peer=new Peer('br10-'+room,{debug:0});peer.on('open',()=>{status.textContent='ROOM '+room+' — waiting for players. Share the code!';slot=0;resetWorld()});peer.on('connection',cn=>{const used=[0,...Object.keys(conns).map(Number)];const s=[1,2,3,4,5,6,7,8,9].find(i=>!used.includes(i));if(s===undefined){cn.on('open',()=>cn.close());return}conns[s]=cn;cn.on('open',()=>{cn.send({t:'assign',slot:s});cn.send({t:'state',...state()});status.textContent='Room '+room+' — '+(Object.keys(conns).length+1)+'/10 connected.'});cn.on('data',m=>{if(m.t==='input')players[s].input=m.input;if(m.t==='ping')cn.send({t:'pong'})});cn.on('close',()=>{delete conns[s];if(players[s])players[s].alive=0})});peer.on('error',e=>{const t=e.type||'connection failed';status.textContent=t==='unavailable-id'?'That room code is already in use. Create the room again for a new code.':'Room error: '+t})}
-function join(){if(!window.Peer){status.textContent='Online networking failed to load.';return}const code=document.getElementById('br10Room').value.trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length!==6){status.textContent='Enter a 6-character room code.';return}closeNet();mode='client';room=code;peer=new Peer({debug:0});peer.on('open',()=>{status.textContent='Connecting to room '+code+'…';conn=peer.connect('br10-'+code,{reliable:true});
-    const joinTimeout=setTimeout(()=>{if(!conn||!conn.open){status.textContent='Connection timed out. Check the room code and try again.';try{peer.destroy()}catch(e){}}},10000);
-    conn.on('open',()=>{clearTimeout(joinTimeout);status.textContent='Connected to room '+room+'. Waiting for the host.'});conn.on('data',m=>{if(m.t==='assign'){slot=m.slot;status.textContent='Joined room '+room+' as Player '+(slot+1)+'. Waiting for the host.'}else if(m.t==='state')load(m)});conn.on('close',()=>status.textContent='Disconnected from host.');conn.on('error',()=>status.textContent='Could not connect to the room.')});peer.on('error',e=>{const t=e.type||'unknown error';status.textContent=t==='peer-unavailable'?'Room not found or the host is offline.':'Could not join room: '+t})}
-function start(){if(mode!=='host'){status.textContent='Only the room host can start the battle.';return}if(Object.keys(conns).length<1){status.textContent='Wait for at least one other player to join.';return}resetWorld();players.forEach(p=>{p.x=160+Math.random()*1480;p.y=120+Math.random()*960;p.alive=1});running=true;status.textContent='BATTLE STARTED!';broadcast({t:'state',...state()})}
-function shootBullet(p){if(p.shootCd>0||p.ammo<=0||!p.alive)return;const a=p.angle;p.ammo--;p.shootCd=.16;bullets.push({x:p.x+Math.cos(a)*24,y:p.y+Math.sin(a)*24,vx:Math.cos(a)*720,vy:Math.sin(a)*720,owner:p.id,life:1.2})}
-function update(dt){if(!running)return;for(const p of players){if(!p.alive)continue;const q=p.input||{};let dx=(q.r?1:0)-(q.l?1:0),dy=(q.d?1:0)-(q.u?1:0),m=Math.hypot(dx,dy)||1;if(dx||dy){p.x+=dx/m*230*dt;p.y+=dy/m*230*dt}p.x=Math.max(25,Math.min(world.w-25,p.x));p.y=Math.max(25,Math.min(world.h-25,p.y));p.inv=Math.max(0,p.inv-dt);p.shootCd=Math.max(0,p.shootCd-dt);if(q.reload)p.ammo=30;if(q.shoot)shootBullet(p);if(Math.hypot(p.x-world.w/2,p.y-world.h/2)>world.storm){p.hp-=12*dt;if(p.hp<=0)p.alive=0}}world.storm=Math.max(170,world.storm-7*dt);for(const b of bullets){b.x+=b.vx*dt;b.y+=b.vy*dt;b.life-=dt;for(const p of players)if(p.alive&&p.id!==b.owner&&Math.hypot(p.x-b.x,p.y-b.y)<18){p.hp-=25;b.life=0;if(p.hp<=0){p.alive=0;const owner=players[b.owner];if(owner)owner.kills++}}}bullets=bullets.filter(b=>b.life>0&&b.x>0&&b.y>0&&b.x<world.w&&b.y<world.h);const alive=players.filter(p=>p.alive);if(alive.length<=1){running=false;status.textContent=alive[0]?'PLAYER '+(alive[0].id+1)+' WINS!':'NO SURVIVORS!'}} 
-function draw(){x.clearRect(0,0,W,H);const me=players[slot]||{x:900,y:600};const camX=Math.max(0,Math.min(world.w-W,me.x-W/2)),camY=Math.max(0,Math.min(world.h-H,me.y-H/2));x.fillStyle='#25352b';x.fillRect(0,0,W,H);for(let yy=Math.floor(camY/40)*40;yy<camY+H+40;yy+=40)for(let xx=Math.floor(camX/40)*40;xx<camX+W+40;xx+=40){x.strokeStyle='rgba(255,255,255,.035)';x.strokeRect(xx-camX,yy-camY,40,40)}x.fillStyle='rgba(99,102,241,.16)';x.fillRect(0,0,W,H);const sx=world.w/2-camX,sy=world.h/2-camY;x.save();x.beginPath();x.rect(0,0,W,H);x.arc(sx,sy,world.storm,0,Math.PI*2,true);x.clip('evenodd');x.fillStyle='rgba(120,30,170,.28)';x.fillRect(0,0,W,H);x.restore();for(const l of loot){x.fillStyle=l.type==='ammo'?'#facc15':'#4ade80';x.fillRect(l.x-camX-8,l.y-camY-8,16,16)}for(const b of bullets){x.fillStyle='#fff';x.beginPath();x.arc(b.x-camX,b.y-camY,4,0,7);x.fill()}for(const p of players){if(!p.alive)continue;x.save();x.translate(p.x-camX,p.y-camY);x.rotate(p.angle||0);x.fillStyle=C[p.id];x.fillRect(-14,-14,28,28);x.fillStyle='#e5e7eb';x.fillRect(7,-4,22,8);x.restore();x.fillStyle='#fff';x.font='bold 11px Arial';x.textAlign='center';x.fillText('P'+(p.id+1),p.x-camX,p.y-camY-22);x.fillStyle='#111';x.fillRect(p.x-camX-18,p.y-camY-18,36,4);x.fillStyle='#22c55e';x.fillRect(p.x-camX-18,p.y-camY-18,36*Math.max(0,p.hp/100),4)}x.fillStyle='rgba(0,0,0,.58)';x.fillRect(10,10,330,38);x.fillStyle='#fff';x.font='bold 14px Arial';x.textAlign='left';x.fillText('SURVIVORS: '+players.filter(p=>p.alive).length+' / 10',20,34);if(!running){x.fillStyle='rgba(0,0,0,.5)';x.fillRect(0,0,W,H);x.fillStyle='#fff';x.textAlign='center';x.font='bold 32px Arial';x.fillText('2D BATTLE ROYALE',W/2,220);x.font='16px Arial';x.fillText(mode==='host'?'Press Start Battle when players are ready.':mode==='client'?'Waiting for the host to start...':'Create or join a room.',W/2,252)}}
-function loop(t){const dt=Math.min(.033,(t-last)/1000||0);last=t;if(mode==='host'){update(dt);stateT+=dt;if(stateT>.05){stateT=0;broadcast({t:'state',...state()})}}if(mode==='client'){sendT+=dt;if(sendT>.04){sendT=0;if(conn&&conn.open&&slot>=0)conn.send({t:'input',input:input()})}}syncHud();draw();requestAnimationFrame(loop)}
-document.querySelector('[data-open="br10"]').onclick=()=>{home.classList.add('hidden');sec.classList.remove('hidden');closeNet();mode='none';resetWorld();status.textContent='Create a room or enter a 6-character room code. Online multiplayer only.'};
-document.getElementById('br10Back').onclick=()=>{sec.classList.add('hidden');document.getElementById('home').classList.remove('hidden');running=false;closeNet()};
-document.getElementById('br10Host').onclick=host;document.getElementById('br10Join').onclick=join;document.getElementById('br10Start').onclick=start;
-addEventListener('keydown',e=>{if(!sec.classList.contains('hidden')){keys.add(e.key.toLowerCase());if(e.key.toLowerCase()==='r')reload=true}});addEventListener('keyup',e=>{keys.delete(e.key.toLowerCase());if(e.key.toLowerCase()==='r')reload=false});
-c.addEventListener('mousemove',e=>{const r=c.getBoundingClientRect();mouse.x=(e.clientX-r.left)*W/r.width;mouse.y=(e.clientY-r.top)*H/r.height});c.addEventListener('mousedown',()=>shoot=true);addEventListener('mouseup',()=>shoot=false);
-resetWorld();requestAnimationFrame(loop)})();
-</script>
-
-<script>
-(()=> {
-  const home = document.getElementById('home');
-  document.querySelectorAll('[data-open="hulktale"]').forEach(b => b.addEventListener('click', () => {
-    home.classList.add('hidden');
-    document.querySelectorAll('main > .player').forEach(s => s.classList.add('hidden'));
-    document.getElementById('hulktale').classList.remove('hidden');
-    window.scrollTo(0,0);
-  }));
-  document.querySelectorAll('[data-home="hulktale"]').forEach(b => b.addEventListener('click', () => {
-    document.getElementById('hulktale').classList.add('hidden');
-    home.classList.remove('hidden');
-    window.scrollTo(0,0);
-  }));
-})();
 </script>
 
 </body>
